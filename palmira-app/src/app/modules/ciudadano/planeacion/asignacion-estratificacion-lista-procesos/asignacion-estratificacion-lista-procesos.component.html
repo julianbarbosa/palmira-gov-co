@@ -1,0 +1,72 @@
+<div class="center">
+    <span class="gray_title">Lista procesos</span>
+    <span class="orange_title"> asignación de estratificación</span>
+</div>
+<div>&nbsp;</div>
+<span class="gray_text">Solicitudes de asignación de estratificación</span>
+<div class="row justify-content-center my-4">
+    <div class="col-8">
+        <div class="input-group">
+            <input type="text" class="form-control" placeholder="Buscar solicitudes..." [(ngModel)]="filterProceso">
+            <div class="input-group-text" id="btnGroupAddon">
+                <i class="bi bi-search"></i>
+            </div>
+        </div>
+    </div>
+</div>
+<table class="mt-5 table table-bordered table-responsive">
+    <thead class="thead-light">
+        <tr class="success">
+            <th style="width: 20%;">Número de Solicitud</th>
+            <th>Identificación</th>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Estado</th>
+            <th>Acción </th>
+        </tr>
+    </thead>
+    <tbody>
+        <!--<tr>
+            <td>Número de Solicitud</td>
+            <td>Identificación</td>
+            <td class="">Fecha</td>
+            <td>Tipo</td>
+            <td>Estado</td>
+            <td><i class="bi bi-pencil-fill">
+                <strong>Editar</strong> </i> </td>
+        </tr>-->
+        <tr *ngFor="let proceso of list_procesos">
+            <td>Número de Solicitud</td>
+            <td>{{proceso.identificacion}}</td>
+            <td class="">{{proceso.fecha_radicacion}}</td>
+            <td>Tipo</td>
+            <td>{{proceso.estado_nombre}}</td>
+            <td><i class="bi bi-pencil-fill">
+                <strong>Editar</strong> </i> </td>
+        </tr>
+        <!-- <tr>
+            <td>Número de Solicitud</td>
+            <td>Identificación</td>
+            <td class="">Fecha</td>
+            <td>Tipo</td>
+            <td>Estado</td>
+            <td>Acción</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td class="center"></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td class="center"></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>-->
+    </tbody>
+</table>

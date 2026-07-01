@@ -1,0 +1,21 @@
+<app-form-title title="Solicitud Sisben" subtitle="Empaquetar" description="Permite a la creación de visita de sisbén."></app-form-title>
+<div class="container">
+    <form [formGroup]="form" (ngSubmit)="almacenar()">
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <app-input formControlName="fecha_visita" type="date" placeholder="dd / mm / yy" label="Fecha de visita"></app-input>
+            </div>
+            <div class="col-12 col-md-6">
+                <app-select formControlName="encuestador_id" [options]="array_encuestadores" label="Encuestador" target="nombre_completo" ></app-select>
+            </div>
+        </div>
+        <div class="row">
+            <app-table [arrayLabel]="arrayLabel" [data]="dataInstancia" searchName="numero_ficha" maxItemsPerPage="10" formControlName="array_instancia_id"></app-table>
+        </div>      
+        <div class="row d-flex justify-content-end">
+            <button type="submit" [disabled]="form.invalid " class="btn btn-success col-12 col-sm-3 ">Empaquetar</button>            
+        </div>
+    </form>
+</div>
+
+<!-- {{ form.value | json}} -->

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="147.75" height="147.74" viewBox="0 0 147.75 147.74">
+  <defs>
+    <filter id="Trazado_5206" x="0" y="0" width="147.75" height="147.74" filterUnits="userSpaceOnUse">
+      <feOffset dx="4" dy="4" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="EMPRESARIAL" transform="translate(8 8)">
+    <g id="Grupo_3608" data-name="Grupo 3608" transform="translate(-2557.256 522.912)">
+      <g id="Grupo_2729" data-name="Grupo 2729" transform="translate(2500.106 -577.902)">
+        <g transform="matrix(1, 0, 0, 1, 49.15, 46.99)" filter="url(#Trazado_5206)">
+          <path id="Trazado_5206-2" data-name="Trazado 5206" d="M159.91,178.73H78.13a20.976,20.976,0,0,1-20.98-20.98V75.97A20.976,20.976,0,0,1,78.13,54.99h81.79A20.976,20.976,0,0,1,180.9,75.97v81.79A20.982,20.982,0,0,1,159.91,178.73Z" transform="translate(-49.15 -46.99)" fill="#f6a337"/>
+        </g>
+      </g>
+      <g id="Grupo_3609" data-name="Grupo 3609" transform="translate(2945.968 -1605.091)">
+        <path id="Trazado_6058" data-name="Trazado 6058" d="M-352.162,1109.179h7.344l-2.977,15.481h-10.916Z" fill="#fff"/>
+        <path id="Trazado_6060" data-name="Trazado 6060" d="M-320.068,1109.179h9.726v15.878h-9.726Z" transform="translate(-11.253)" fill="#fff"/>
+        <path id="Trazado_6061" data-name="Trazado 6061" d="M-303.827,1109.179h9.527l2.779,15.878h-10.916Z" transform="translate(-15.983)" fill="#fff"/>
+        <path id="Trazado_6062" data-name="Trazado 6062" d="M-287.586,1109.179h6.748l8.138,15.68h-11.313Z" transform="translate(-20.712)" fill="#fff"/>
+        <path id="Trazado_6063" data-name="Trazado 6063" d="M-358.712,1133.19h10.674v8.691a6.133,6.133,0,0,1-5.52,3.406,5.469,5.469,0,0,1-5.154-3.406Z" transform="translate(0 -6.992)" fill="#fff"/>
+        <path id="Trazado_6063-2" data-name="Trazado 6063" d="M-358.712,1133.19h10.674v8.691a6.133,6.133,0,0,1-5.52,3.406,5.469,5.469,0,0,1-5.154-3.406Z" transform="translate(13.717 -6.992)" fill="#fff"/>
+        <path id="Trazado_6063-3" data-name="Trazado 6063" d="M-358.712,1133.19h10.674v8.691a6.133,6.133,0,0,1-5.52,3.406,5.469,5.469,0,0,1-5.154-3.406Z" transform="translate(26.916 -6.992)" fill="#fff"/>
+        <path id="Exclusión_8" data-name="Exclusión 8" d="M62.155,42.916H0v-7.86H3.614V3.167H7.5C7.571,3.045,9.316.183,11.016.009,11.078,0,11.137,0,11.192,0c1.668,0,3.285,2.344,3.353,2.444h6.234c.077-.1,1.912-2.435,3.548-2.435,1.669,0,3.212,2.411,3.227,2.435H34.7c.059-.1,1.492-2.435,3.368-2.435,1.92,0,3.655,2.411,3.672,2.435h7.04c.074-.1,1.85-2.435,3.544-2.435,1.67,0,3.17,2.185,3.336,2.434h3.426V35.057h3.072v7.859ZM38.666,5.605V35.6H52.579V5.605Zm-14.177,0V26.113h9.576V5.605Zm-13.467,0V26.113H20.6V5.605Z" transform="translate(-357.686 1136.262)" fill="#fff"/>
+        <path id="Trazado_6067" data-name="Trazado 6067" d="M-358.712,1133.19h10.674v8.691a6.133,6.133,0,0,1-5.52,3.406,5.469,5.469,0,0,1-5.154-3.406Z" transform="translate(40.651 -6.992)" fill="#fff"/>
+        <path id="Trazado_6068" data-name="Trazado 6068" d="M-358.712,1133.19h10.674v8.691a6.133,6.133,0,0,1-5.52,3.406,5.469,5.469,0,0,1-5.154-3.406Z" transform="translate(54.827 -6.992)" fill="#fff"/>
+        <path id="Trazado_6069" data-name="Trazado 6069" d="M-291.521,1109.179h-9.527l-2.779,15.878h10.916Z" transform="translate(-41.499)" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>

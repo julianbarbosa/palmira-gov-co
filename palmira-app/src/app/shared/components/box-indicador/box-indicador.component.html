@@ -1,0 +1,145 @@
+<div class="row m-0 hv-100 row justify-content-center align-items-center pt-5" *ngIf="dataLoaded">    
+    <div class="col-4 ">
+        <h2>{{indicador.nombre}}</h2>
+        <p>
+            {{indicador.definicion_concepto}}
+        </p>           
+    </div>
+    <div class="col-8"> 
+        <ul ngbNav #nav="ngbNav" [(activeId)]="active" class="nav-tabs">
+            <li [ngbNavItem]="1" *ngIf="indicador.tipo_grafico.codigo !=='sin-grafico'" >
+                <a ngbNavLink>
+                    <i class="bi bi-bar-chart nav-titulo">  Gráfico</i>
+                </a>
+                <!-- Inicio gráfico barras-->
+                <ng-template ngbNavContent *ngIf="indicador.tipo_grafico.codigo=='grafico-barras'">
+                    <canvas baseChart
+                        [datasets]="barChartData"
+                        [labels]="barChartLabels"
+                        [options]="barChartOptions"
+                        [plugins]="barChartPlugins"
+                        [legend]="barChartLegend"
+                        [chartType]="barChartType">
+                    </canvas>
+                </ng-template>
+                <!-- Inicio gráfico torta-->
+                <ng-template ngbNavContent *ngIf="indicador.tipo_grafico.codigo=='grafico-torta'">
+                   <p>seleccione el año a consultar:</p>
+                  <select class="form-select" [(ngModel)]="seleccionFiltro" (change)="obtenerDataPie()">
+                    <option value="null" hidden>Seleccione</option>
+                    <option *ngFor="let option of opcionesFiltro" [value]="option" >
+                        {{option}} 
+                    </option> 
+                  </select>   
+                  <canvas baseChart
+                        [data]="barChartData"
+                        [labels]="barChartLabels"
+                        [chartType]="barChartType"
+                        [options]="barChartOptions"
+                        [plugins]="barChartPlugins"
+                        [legend]="barChartLegend">
+                    </canvas>
+              </ng-template>
+              <!-- Inicio gráfico Líneas-->
+              <ng-template ngbNavContent *ngIf="indicador.tipo_grafico.codigo=='grafico-lineas'">
+                <p>gráfico de líneas</p>                 
+                  <canvas baseChart
+                    [datasets]="barChartData"  
+                    [colors]="chartColors"
+                    [labels]="barChartLabels"
+                    [options]="barChartOptions"
+                    [plugins]="barChartPlugins"
+                    [legend]="barChartLegend"
+                    [chartType]="barChartType">
+                  </canvas>
+              </ng-template> 
+            </li>
+            <!-- inicio tabla -->
+            <li [ngbNavItem]="2">
+              <a ngbNavLink>
+                <i class="bi bi-grid-3x3 nav-titulo"> Tabla</i>
+              </a>
+              <ng-template ngbNavContent>
+                <p>seleccione el año a consultar:</p>
+                <select class="form-select" [(ngModel)]="seleccionFiltro" (change)="obtenerDataTable()">
+                  <option value="null" hidden>Seleccione</option>
+                  <option *ngFor="let option of opcionesFiltro" [value]="option" >
+                      {{option}} 
+                  </option> 
+                </select>   
+
+                <app-table  [arrayLabel]="arrayTableLabel" searchName="variable1" [data]="indicador.dataFilter"  maxItemsPerPage="5"></app-table>
+              </ng-template>
+            </li>
+            <!-- inicio ficha técnica -->
+            <li [ngbNavItem]="3">
+              <a ngbNavLink>                
+                <i class="bi bi-layout-text-window-reverse nav-titulo">  Ficha Técnica</i>
+              </a>
+              <ng-template ngbNavContent>
+                <table class="table table-bordered table-responsive table-hover">
+                  <thead class="table-primary text-primary">
+                    <tr class="success">
+                      <th >1. ELEMENTOS DESCRIPTIVOS</th>                
+                    </tr>
+                  </thead>            
+                  <tbody>
+                    <tr>                      
+                      <td><strong>Nombre del Indicador:  </strong>{{indicador.nombre}}</td>                     
+                    </tr>
+                    <tr>                      
+                      <td><strong>Descripción cualitativa:  </strong>{{indicador.definicion_concepto}}</td>                     
+                    </tr> 
+                    <tr>                      
+                      <td><strong>Objetivo del indicador:  </strong>{{indicador.definicion_concepto}}</td>                     
+                    </tr> 
+                    </tbody>
+                    <thead class="table-primary text-primary">
+                      <tr class="success">
+                        <th >2. ELEMENTOS DE TEMPORALIDAD</th>                
+                      </tr>
+                    </thead> 
+                    <tbody> 
+                    <tr>                      
+                      <td><strong>Periodicidad de medición:  </strong>{{indicador.periodicidad.descripcion}}</td>                     
+                    </tr>
+                    </tbody>
+                    <thead class="table-primary text-primary">
+                      <tr class="success">
+                        <th> 3. ELEMENTOS DE FORMULACIÓN Y CALCULO</th>                
+                      </tr>
+                    </thead> 
+                    <tbody>  
+                    <tr>                      
+                      <td ><strong>Metodología de cálculo:  </strong><span [innerHTML]="indicador.metodologia"></span></td>                     
+                    </tr>                    
+                    <tr>                      
+                      <td><strong>Formula del Indicador:  </strong>{{indicador.formula}}</td>                     
+                    </tr> 
+                    <tr>                      
+                      <td><strong>Unidad de medición:  </strong>{{indicador.unidad_medida.descripcion}}</td>                     
+                    </tr>
+                    </tbody>
+                    <thead class="table-primary text-primary">
+                      <tr class="success">
+                        <th> 4. ELEMENTOS DE SEGUIMIENTO</th>                
+                      </tr>
+                    </thead>
+                    <tbody>
+                    <tr>                      
+                      <td><strong>Línea base:  </strong>{{indicador.linea_base}}</td>                     
+                    </tr> 
+                    <tr>                      
+                      <td><strong>Marco temporal:  </strong>{{indicador.periodicidad.descripcion}}</td>                     
+                    </tr> 
+                    <tr>                      
+                      <td><strong>Meta:  </strong>{{indicador.meta}}</td>                     
+                    </tr>                
+                  </tbody>
+                </table>
+              </ng-template>
+            </li>
+        </ul>          
+        <div [ngbNavOutlet]="nav" class="mt-2"></div>          
+    </div>
+</div>

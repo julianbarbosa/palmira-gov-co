@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="147.75" height="147.74" viewBox="0 0 147.75 147.74">
+  <defs>
+    <filter id="Trazado_5206" x="0" y="0" width="147.75" height="147.74" filterUnits="userSpaceOnUse">
+      <feOffset dx="4" dy="4" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="FINANCIERO" transform="translate(8 8)">
+    <g id="Grupo_2729" data-name="Grupo 2729" transform="translate(-57.15 -54.99)">
+      <g transform="matrix(1, 0, 0, 1, 49.15, 46.99)" filter="url(#Trazado_5206)">
+        <path id="Trazado_5206-2" data-name="Trazado 5206" d="M159.91,178.73H78.13a20.976,20.976,0,0,1-20.98-20.98V75.97A20.976,20.976,0,0,1,78.13,54.99h81.79A20.976,20.976,0,0,1,180.9,75.97v81.79A20.982,20.982,0,0,1,159.91,178.73Z" transform="translate(-49.15 -46.99)" fill="#faa434"/>
+      </g>
+    </g>
+    <path id="Sustracción_7" data-name="Sustracción 7" d="M66,59.5H4A3.5,3.5,0,0,1,.5,56V4A3.5,3.5,0,0,1,4,.5H66A3.5,3.5,0,0,1,69.5,4V56A3.5,3.5,0,0,1,66,59.5ZM6.146,5.943V52.907H65.169V49.671h-9.8V15.453H51.737V49.671h-9.9V25.943H38.4V49.671H27.324V33.1h-3.53v16.57H9.969V5.943Z" transform="translate(26.5 31.5)" fill="#fff"/>
+  </g>
+</svg>

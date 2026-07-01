@@ -1,0 +1,116 @@
+<ng-template #tipContent>
+    <img src='https://oas.palmira.gov.co/siim/pagos_pse/static/media/8913800073_factura_ejemplo_predial.cb71639f.png' width="485" />
+</ng-template>
+
+<h2>Consulta de Uso de Suelos</h2>
+<form [formGroup]="form">
+    <fieldset>
+        <div class="row">
+            <div class="col">
+                <p>Consulta por número predial nacional. Por favor ingrese los parámetros de búsqueda del predio</p>
+                <app-input-autocomplete-npn2 formControlName="npn" [readonly]="npnEncontrado"></app-input-autocomplete-npn2>
+                <div class="form-text">
+                    El número predial nacional contiene 30 dígitos.
+                </div>
+                <div class="row justify-content-end mt-3" *ngIf="npnEncontrado==false">
+                    <button (click)="consultar()" class="btn btn-primary col-3" [disabled]="form.controls.npn.value==null">Consultar</button>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <h3>Documentos Relacionados</h3>
+                <div class="list-group">
+                    <a href="{{public_base}}/files/CIIU_Rev4ac.pdf" target="_blank" class="list-group-item list-group-item-action"><i class="bi bi-file-earmark-pdf-fill text-danger"></i> Listado de las actividades económicas del DANE.</a>
+                    <a href="{{public_base}}/files/ListadoActividades_SueloRural.pdf" target="_blank" class="list-group-item list-group-item-action"><i class="bi bi-file-earmark-pdf-fill text-danger"></i> Listado de actividades económicas en suelo rural.</a>
+                    <a href="{{public_base}}/files/Decreto904_planImplantacion.pdf" target="_blank" class="list-group-item list-group-item-action"><i class="bi bi-file-earmark-pdf-fill text-danger"></i> Trámites de plan de implantación y regularización.</a>
+                </div>
+            </div>
+            <div *ngIf="respuesta_negativa" class="d-flex justify-content-end mt-3">
+                <button (click)="initForm()" class="btn btn-secondary col-5 col-md-4 col-xl-3 mx-3">Nueva Búsqueda</button>
+            </div>
+        </div>
+        <hr id="separador" class="my-5">
+        <div class="row mb-5">
+            <div class="col-6" *ngIf="arrayActividades.length>0">
+                <app-image-button title="Lista de Actividades
+                    del predio" color="text-primary" urlImage="./assets/planeacion/img/listar.webp" (click)="mostrar='lista-actividades'"></app-image-button>
+            </div>
+            <div class="col-6" *ngIf="infoPredio && infoPredio.length>0">
+                <app-image-button title="Condición normativa 
+                    del predio" urlImage="./assets/planeacion/img/norma.webp" color="text-secondary" (click)="mostrar='condicion-normativa'"></app-image-button>
+            </div>
+        </div>
+        <div *ngIf="mostrar=='condicion-normativa'">
+            <h3>Predio con más de una condición normativa.</h3>
+            <div class="list-group">
+                <span [innerHTML]="condicion.nota_larga" class="list-group-item list-group-item-action" *ngFor="let condicion of infoPredio"></span>
+            </div>
+        </div>
+        <div *ngIf="mostrar=='lista-actividades' && arrayActividades.length>0">
+            <h3>Lista de Actividades para el Predio con NPN {{form.get('npn').value.npn?form.get('npn').value.npn:form.value.npn }}</h3>
+            <div class="row">
+                <app-table [arrayLabel]="arrayLabel" [data]="arrayActividades" searchName="actividad_economica_descripcion_ciiu" formControlName="array_actividad" maxItemsPerPage="3"></app-table>
+            </div>
+            <div class="row justify-content-end mt-3" *ngIf="npnEncontrado==true">
+                <button (click)="initForm()" class="btn btn-secondary col-3 mx-3">Nueva Búsqueda</button>
+                <button (click)="generar()" class="btn btn-primary col-3">Generar Comprobante</button>
+            </div>
+        </div>
+    </fieldset>
+</form>
+
+<ng-template #contenido let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Asignación de Nomenclatura</h4>
+        <button class="close btn" aria-label="close" type="button" (click)="modal.dismiss()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <p>
+            Si la dirección de su predio no aparece en la lista es porque no se encuentra en la base de datos de Nomenclatura Municipal, el cual es un requisito para continuar con este trámite.
+        </p>
+        <br>
+        <p>Puede continuar con el trámite de Asignación de Nomenclatura.</p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="modal.close()">Salir</button>
+        <button type="button" class="btn btn-primary" (click)="goTo()">
+            <a class="text-light" href="https://palmira.gov.co/planeacion/tramites/#/detalle-proceso/10" target="_blank">Ir al trámite</a>
+        </button>
+    </div>
+</ng-template>
+
+<ng-template #contenido2 let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Predio no encontrado</h4>
+        <button class="close btn" aria-label="close" type="button" (click)="modal.dismiss()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <p>
+            El número predial, no se encuentra en nuestra base de datos, por favor verifíquelo o remita su consulta a la Secretaría de Planeación, también puede intentar escribir los primeros números y seleccionar la sugerencia que coincida con su criterio de búsqueda.
+        </p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="modal.close()">Salir</button>
+        <button type="button" class="btn btn-primary" (click)="goTo()">Ir al trámite</button>
+    </div>
+</ng-template>
+
+<ng-template #contenido3 let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Seleccionar actividad</h4>
+        <button class="close btn" aria-label="close" type="button" (click)="modal.dismiss()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <p>
+            Para generar el documento se requiere que escoja al menos una actividad en la columna acciones o si se equivoco en el número predial nacional, presione el botón de nueva búsqueda.
+        </p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="modal.close()">Salir</button>
+    </div>
+</ng-template>

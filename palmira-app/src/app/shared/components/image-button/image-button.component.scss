@@ -1,0 +1,49 @@
+$button-width:90px;
+$rounded-size:5px;
+
+
+.div-image-rounded:hover {
+    transition: transform .6s;
+    transform: scale(1.1);
+    cursor:pointer;
+}
+
+.div-text-rounded-button>h4 {
+    margin: 0 !important;
+}
+.div-image-rounded-button {
+    margin-top: 0px;
+    margin-left: 0px;
+    max-height: $button-width !important;
+    max-width: $button-width !important;
+    min-height: $button-width !important;
+    min-width: $button-width !important;
+   
+}
+.div-image-rounded-button>figure {
+    margin: 0 !important;
+}
+.div-image-rounded-button>figure>img, .div-image-rounded-button>figure>a>img {
+    margin: 0 !important;
+    width: $button-width !important;
+    height: $button-width !important;
+    border-radius: $rounded-size !important;    
+}
+
+.div-text-rounded-button {
+    margin-left: calc($button-width - 80px);
+    margin-top: 5px !important; 
+    padding: 5px 10px 5px 15px !important;
+    border-radius: 0px $rounded-size $rounded-size 0px !important;
+    background-color: white;
+    max-height: calc($button-width - 2 * $rounded-size) !important;
+    gap: 0 !important;
+    float: right;
+    overflow: hidden;
+    line-height: 1.5;
+    z-index: -1;
+}
+.div-text-rounded-button > p {
+    margin-bottom: 0px !important;
+}
+/* Fin: rounded-btn */

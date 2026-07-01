@@ -1,0 +1,18 @@
+<div class="row div-image-rounded">
+    <div class="col-5 is-vertically-aligned-top div-image-rounded-button" [class]="color">
+        <div class="div-image-rounded-button img-shadow ">
+            <figure class="alignright size-full">
+                <a>
+                    <img [src]="base+urlImage"/>
+                </a>
+            </figure>
+        </div>
+    </div>
+    <div class="col-7 div-text-rounded-button shadow" >
+        <h2 class="text-secondary pt-1">
+            <a [class]="color">
+                {{title}}
+            </a>
+        </h2>
+    </div>
+</div>

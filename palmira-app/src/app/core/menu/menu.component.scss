@@ -1,0 +1,39 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: rgba(15, 15, 15, 1);
+    border-bottom: 1px solid rgba(15, 15, 15, 0.2);
+    margin-bottom: 20px;
+}
+
+.menu {
+    margin-left: 33%;
+}
+
+.toggle {
+    margin-right: -14px;
+    font-size: 1.9rem;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.toggle:hover {
+    cursor: pointer;
+    border: 2px solid rgb(222, 222, 222);
+    padding: 3px 10px;
+}
+
+.smallMenu {
+    width: 40px !important;
+    
+}
+i {
+    font-size: 1.1em
+}
+.btn>span {
+    font-size: 0.9em
+}
+.dropdown-menu {
+    font-size: 1em
+}

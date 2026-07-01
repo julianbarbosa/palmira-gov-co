@@ -1,0 +1,13 @@
+<form [formGroup]="form">
+    <div class="row">
+        <div class="col-12 col-md-6">
+            <app-input-autocomplete-npn2 [readonly]="soloLectura" (focusout)="focusout()" formControlName="npn" label="Número predial nacional"></app-input-autocomplete-npn2>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-input [readonly]="soloLectura" formControlName="direccion_predio" placeholder="Dirección predio" type="text" label="Dirección"></app-input>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-input-autocomplete-barrio [reaadonly]="soloLectura" formControlName="barrioId" [submitted]="submitted"></app-input-autocomplete-barrio>
+        </div>
+    </div>
+</form>

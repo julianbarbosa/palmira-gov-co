@@ -1,0 +1,22 @@
+<!-- 
+<label class="col-form-label col-form-label-sm">
+    {{label}}
+</label>
+<div class="col">
+    <input id="typeahead-http" type="text" class="form-control form-control-sm" formControl="control" [class.is-invalid]="searchFailed"  [ngbTypeahead]="search" [placeholder]="placeholder"  />
+    <small *ngIf="searching" class="form-text text-muted">Buscando...</small>
+    <div class="invalid-feedback" *ngIf="searchFailed">Lo sentimos, el número no existe.</div>
+</div>
+<div class="validation-error" *ngIf="control && control.invalid && control.touched">
+    El número predial nacional contiene 30 dígitos.
+</div> -->
+
+<label class="col-form-label col-form-label-sm">
+    {{label}}
+</label>
+<input type="text" class="form-control form-control-sm" [class.control-error]="control && control.invalid && control.touched" [placeholder]="placeholder" [formControl]="control" [ngbTypeahead]="search" [class.is-invalid]="searchFailed">
+<small *ngIf="searching" class="form-text text-muted">Buscando...</small>
+<div class="invalid-feedback" *ngIf="searchFailed">No se encontraron coincidencias</div>
+<div class="validation-error" *ngIf="control && control.invalid && control.touched">
+    El campo es requerido
+</div>

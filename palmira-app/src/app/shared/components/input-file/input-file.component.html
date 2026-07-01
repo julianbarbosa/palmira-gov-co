@@ -1,0 +1,7 @@
+<label class="col-form-label col-form-label-sm">
+    {{label}}
+</label>
+<input [type]="type" class="form-control form-control-sm" [class.control-error]="((control && control.invalid && control.touched) || submitted)" [placeholder]="placeholder" (click)="onClick()" (change)="changeFile($event)">
+<div class="validation-error" *ngIf="control && control.invalid && control.touched">
+    El campo es requerido
+</div>

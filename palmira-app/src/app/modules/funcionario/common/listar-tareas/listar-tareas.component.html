@@ -1,0 +1,4 @@
+<app-form-title title="Lista de tareas" subtitle="Pendientes por realizar" description="Muestra tu lista de actividades pendientes."></app-form-title>
+<div class="container">
+    <app-table-async async="true" [data]="tareas.data" [total]="tareas.total" [arrayLabel]="arrayLabel" [maxItemsPerPage]="tareas.per_page" [arrayActions]="arrayActions" searchName="nombre_proceso" (pathAsync)="updateData($event)"></app-table-async>
+</div>

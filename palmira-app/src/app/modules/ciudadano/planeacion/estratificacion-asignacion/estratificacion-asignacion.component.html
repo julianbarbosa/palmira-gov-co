@@ -1,0 +1,14 @@
+<app-form-title *ngIf="mostrat_todo" title="Asignación de Estratificación" subtitle="" description="Solicitud de asignación de Estratificación"></app-form-title>
+<div class="mt-4">
+    <app-form-title title="" subtitle="Información solicitante" description=""></app-form-title>
+    <app-form-informacion-persona *ngIf="mostrat_todo" [soloLectura]="false" [instancia_id]="instancia_id" (enviar1)="validarFormText($event)" permiso="funcionario_estratificacion"></app-form-informacion-persona>
+</div>
+<div class="mt-4">
+    <app-form-title title="" subtitle="Información predio" description="" ></app-form-title>
+    <app-form-predio></app-form-predio>
+</div>
+<app-documentacion *ngIf="mostrat_todo" [cantidad]="5" (enviar)="validarFormDocuments($event)"></app-documentacion>
+<div *ngIf="mostrat_todo" class="botones d-flex justify-content-end">
+    <button class="btn btn-secondary">Regresar</button>
+    <button [disabled]="enviar" (click)="almacenar()" class="btn btn-primary ms-3">Guardar</button>
+</div>

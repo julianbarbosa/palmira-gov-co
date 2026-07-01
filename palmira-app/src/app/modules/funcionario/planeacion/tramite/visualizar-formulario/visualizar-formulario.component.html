@@ -1,0 +1,46 @@
+<div class="container">
+    <app-form-title title="Formulario" subtitle="{{permiso?'informacion del solicitante':''}}" description="" size="30">
+    </app-form-title>
+    <div *ngIf="stteper == 1" class="contenido">
+        <form [formGroup]="form1">
+            <div class="row">
+                <div class="col-6">
+                    <app-input [submitted]="submitted" type="text" formControlName="identificacion" label="Identificación" placeholder="Identificación">
+                    </app-input>
+                </div>
+                <div class="col-6">
+                    <app-input [submitted]="submitted" type="text" formControlName="tipo_identificacion" label="Tipo de identificación" placeholder="Tipo de identificación">
+                    </app-input>
+                </div>
+                <div class="col-6">
+                    <app-input [submitted]="submitted" type="text" formControlName="nombre" label="Nombre" placeholder="Nombre">
+                    </app-input>
+                </div>
+                <div class="col-6">
+                    <app-input [submitted]="submitted" type="text" formControlName="apellido" label="Apellido" placeholder="Apellido">
+                    </app-input>
+                </div>
+                <div class="col-6">
+                    <app-input [submitted]="submitted" type="text" formControlName="telefono" label="Telefono" placeholder="Telefono">
+                    </app-input>
+                </div>
+                <div class="col-6">
+                    <app-input [submitted]="submitted" type="text" formControlName="email" label="Email" placeholder="Email">
+                    </app-input>
+                </div>
+                <div class="col-6">
+                    <app-input [submitted]="submitted" type="text" formControlName="direccion" label="Dirección" placeholder="Dirección">
+                    </app-input>
+                </div>
+                <div class="col-6">
+                    <app-input [submitted]="submitted" type="text" formControlName="barrio" label="Barrio" placeholder="Barrio">
+                    </app-input>
+                </div>
+                <div class="col mt-3 d-flex justify-content-end">
+                    <button (click)="siguiente()" class="btn btn-primary">siguiente</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <app-forms *ngIf="ver_formulario2 && formJson" [id]=" id " [formJson]="[formJson, form1?form1.value:form1] "></app-forms>
+</div>

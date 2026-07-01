@@ -1,0 +1,11 @@
+<ngb-carousel *ngIf="array_images" class="full-width" ng-version="13.0.3">
+  <ng-template ngbSlide *ngFor="let image of array_images">
+    <div class="picsum-img-wrapper">
+      <img [src]="image" alt="Primer Slide">
+    </div>
+    <div class="carousel-caption">
+      <!-- <h3>Titulo 1</h3>
+      <p>Nulla vitae elit libero, a pharetra augue mollis interdum.</p> -->
+    </div>
+  </ng-template>
+  </ngb-carousel>

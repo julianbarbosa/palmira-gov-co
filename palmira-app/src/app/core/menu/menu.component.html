@@ -1,0 +1,74 @@
+<nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-white sidebar collapse" *ngIf="!toggleState">
+    <div class="position-sticky pt-3">
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a class="btn align-items-center " >
+                <i class="bi bi-list text-primary" (click)="enviarPadre()"></i>
+            </a>
+        </li>
+        <li class="nav-item" *ngFor="let menu of dataMenu; let menuIndex=index">            
+            <a class="btn align-items-center text-primary" (click)="isMenuCollapsed[menuIndex] = !isMenuCollapsed[menuIndex]" *ngIf="!toggleState && userHasPermission(menu.permissions)">
+                <i [class]="menu.icon" class="me-1"></i>
+                <span>{{menu.name}}</span>
+            </a>
+            <div class="collapse show ms-5" [ngbCollapse]="!isMenuCollapsed[menuIndex]" *ngIf="menu.children!==undefined && menu.children.length>0">
+                <ul class="btn-toggleState-nav list-unstyled fw-normal pb-1">
+                    
+                    <li *ngFor="let item of menu.children">
+                        <a [routerLink]="item.link" class=" text-info" *ngIf="userHasPermission(item.permissions)">
+                            {{item.name}}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    </ul>
+    </div>
+</nav>
+
+<nav id="sidebarMenu" class="d-md-block bg-white sidebar collapse Menu" *ngIf="toggleState">
+    <div class="position-sticky pt-3">
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a class="btn align-items-center " >
+                <i class="bi bi-list text-primary" (click)="enviarPadre()"></i>
+            </a>
+        </li>        
+        <li class="nav-item" *ngFor="let menu of dataMenu; let menuIndex=index">
+            <div class="btn-group dropend">
+                <!-- dropend-->
+                <a class="btn align-items-center text-primary" (click)="isMenuCollapsed[menuIndex] = !isMenuCollapsed[menuIndex]" data-bs-toggle="dropdown" *ngIf="menu.children">
+                    <i [class]="menu.icon" class="me-1"></i>                
+                    <span *ngIf="!toggleState">{{menu.name}}</span>
+                </a>
+                <!-- link-->
+                <a [routerLink]="menu.link" class="btn align-items-center  text-primary" *ngIf="!menu.children"> 
+                    <i [class]="menu.icon" class="me-1" >
+                    </i>                
+                    <span *ngIf="!toggleState">{{menu.name}}</span>
+                </a>        
+                
+                <!-- dropend links-->
+                <ul class="dropdown-menu" *ngIf="menu.children && menu.children.length>0">
+                    <li><a class="dropdown-item disabled text-primary"><strong>{{menu.name}}</strong></a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li class="dropdown-item" *ngFor="let item of menu.children">
+                        <a [routerLink]="item.link" class="text-info">
+                            {{item.name}}
+                        </a>
+                    <li>
+                </ul>  
+                <!-- <div class="collapse show" [ngbCollapse]="!isMenuCollapsed[menuIndex]" *ngIf="menu.children!==undefined && menu.children.length>0">
+                    <ul class="btn-toggleState-nav list-unstyled fw-normal pb-1 ">
+                        <li class="mt-1" *ngFor="let item of menu.children">
+                            <a routerLink="{{item.link}}" class="">
+                                {{item.name}}
+                            </a>
+                        </li>
+                    </ul>
+                </div> -->
+            </div>
+        </li>
+    </ul>
+    </div>
+</nav>

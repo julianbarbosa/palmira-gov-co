@@ -1,0 +1,22 @@
+<div class="contenido mt-5">
+    <form [formGroup]="form">
+        <app-form-title title="" subtitle="Documentos Anexos" description=""></app-form-title>
+        <div class="row">
+            <div class="col-12 col-md-6 mb-3">
+                <app-input-file formControlName="cedula_propietario" type="file" label="Fotocopia de la cédula del propietario"></app-input-file>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-input-file formControlName="tradicion_vigente" type="file" label="Poder o tradición vigente (Para no propietarios)"></app-input-file>
+            </div>
+            <div *ngIf="estado" class="col-12 col-md-6 mb-3">
+                <app-input-file formControlName="licencia_construccion" type="file" label="Fotocopia Licencia de construcción"></app-input-file>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-input-file formControlName="impuesto_predial" type="file" label="Fotocopia Impuesto predial"></app-input-file>
+            </div>
+            <div *ngIf="estado" class="col-12 col-md-6 mb-3">
+                <app-input-file formControlName="nomenclatura" type="file" label="Certificado nomenclatura"></app-input-file>
+            </div>
+        </div>
+    </form>
+</div>

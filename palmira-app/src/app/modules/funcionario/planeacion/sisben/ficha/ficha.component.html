@@ -1,0 +1,89 @@
+<form *ngIf="editar" [formGroup]="form">
+    <div class="row">
+        <div class="col-12 col-md-6">
+            <app-input formControlName="identificacion" placeholder="Número de identificación" type="number"
+                label="Identificación" [readonly]="true"></app-input>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-input formControlName="tipo_solicitud" placeholder="Tipo de solicitud" type="text"
+                label="Tipo de solicitud" [readonly]="true"></app-input>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-input formControlName="nombre" placeholder="Nombres" type="text" label="Nombres"
+                [readonly]="true"></app-input>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-input formControlName="apellido" placeholder="Apellidos" type="text" label="Apellidos"
+                [readonly]="true"></app-input>
+        </div>
+    </div>
+</form>
+<form *ngIf="editar" [formGroup]="form_send">
+    <div class="row">
+        <div class="col-12 col-md-6">
+            <app-input [readonly]="false" formControlName="direccion" placeholder="Dirección de notificación" type="text"
+                label="Dirección"></app-input>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-input [readonly]="false" formControlName="telefono" placeholder="Teléfono fijo" type="number"
+                label="Teléfono"></app-input>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-input [readonly]="false" formControlName="celular" placeholder="Celular" type="number"
+                label="Celular"></app-input>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-input-autocomplete-barrio formControlName="barrio"></app-input-autocomplete-barrio>
+        </div>
+        <div class="mt-4 col-6 col-md-3">
+            <div class="card">
+                <div class="card-body p-5 d-flex justify-content-center">
+                    <button (click)="verDocumento('cedula_propietario')" class="btn btn-primary">Ver</button>
+                </div>
+                <div class="card-footer d-flex justify-content-center">
+                    <p>Identificación</p>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 col-6 col-md-3">
+            <div class="card">
+                <div class="card-body p-5 d-flex justify-content-center">
+                    <button (click)="verDocumento('recibo')" class="btn btn-primary">Ver</button>
+                </div>
+                <div class="card-footer d-flex justify-content-center">
+                    <p>Recibo</p>
+                </div>
+            </div>
+        </div>
+        <div class="mt-3 col-12 col-md-6">
+            <div class="col-12">
+                <app-input [readonly]="false" formControlName="numero_ficha" placeholder="Número de ficha" type="number"
+                label="Número de ficha"></app-input>
+            </div>
+            <div class="mt-2 col-12">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" formControlName="radicar" id="flexCheckDefault">
+                    <label class="form-check-label" for="flexCheckDefault">
+                        Radicar
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- *ngIf="form2.get('latitud').invalid && (form2.get('latitud').touched || submitted)" -->
+    <div class="row">
+        <p class="mt-3 mb-0">Seleccione la ubicación en el mapa</p>
+        <div #esriMap></div>
+        <div class="validation-error" >
+            La ubicación en el mapa es requerida.
+        </div>
+    </div>
+    <div class="row justify-content-end mt-5">
+        <a href="/" class="btn btn-secondary col-2 me-3" >Cancelar</a>
+        <button (click)="save()" type="submit" class="btn btn-primary  col-2" >Guardar</button>
+    </div>
+</form>
+<div *ngIf="!editar" class="container">
+    <h1>No se pude evaluar</h1>
+    <p>{{mensaje}}</p>
+</div>

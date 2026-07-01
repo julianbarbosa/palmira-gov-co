@@ -1,0 +1,114 @@
+<h2>Asignación de Nomenclatura</h2>
+<p>Solicitud de asignación de Nomenclatura</p>
+<div class="starter-template">
+    <form>
+        <div class="form-group">
+            <div class="row">
+                <h3>Información solicitante</h3>
+                <div>&nbsp;</div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label" for="">Dirección de notificación:</label>
+                        <input class="form-control" type="text" id="" placeholder="Dirección de notificación">
+
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="">Celular:</label>
+                        <input class="form-control" type="text" id="" placeholder="Celular">
+
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <!-- Radio botton Urbano / Rural -->
+                    <div class="mb-3">
+                        <label class="form-label" for="">Teléfono fijo:</label>
+                        <input class="form-control" type="text" id="" placeholder="Teléfono - opcional">
+
+                    </div>
+                </div>
+                <!-- Información predio -->
+                <div class="row">
+                    <h3>Información predio</h3>
+                    <div>&nbsp;</div>
+                    <div class="col-12 col-md-6">
+                        <app-input-autocomplete-npn2></app-input-autocomplete-npn2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label" for="">Dirección predio:</label>
+                            <input class="form-control" type="text" id="" placeholder="Dirección predio">
+
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <app-input-autocomplete-barrio formControlName="barrioId"></app-input-autocomplete-barrio>
+                    </div>
+                </div>
+                <!-- End información predio -->
+                <!-- Cargar documentos -->
+                <div class="row mb-3">
+                    <span class="gray_title">Anexar documentos</span>
+                    <div>&nbsp;</div>
+                    <!-- CC  -->
+                    <div class="col-md-4">
+                        <label class="form-label" for="">Fotocopia de la cédula del propietario:</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input class="form-control" type="file" formControlName="file_cc" name="file_cc" title="fotocopia_cc">
+                    </div>
+
+                    <!-- End CC -->
+                    <div>&nbsp;</div>
+                    <!-- Poder o tradición vigente -->
+                    <div class="col-md-4 form-group">
+                        <label class="form-label">Poder o tradición vigente (Para no propietarios):</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input class="form-control" type="file" title="poder">
+                    </div>
+                    <!-- End Poder o tradición vigente -->
+                    <div>&nbsp;</div>
+                    <!-- Licencia de contrucción -->
+                    <div class="col-md-4">
+                        <label class="form-label" for="">Fotocopia Licencia de construcción:</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input class="form-control" type="file" formControlName="file_licencia" name="file_licencia" title="licencia_construccion">
+                    </div>
+
+                    <!-- End Licencia de contrucción -->
+                    <div>&nbsp;</div>
+                    <!-- Impuesto predial -->
+                    <div class="col-md-4">
+                        <label class="form-label" for="">Fotocopia Impuesto predial:</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input class="form-control" type="file" formControlName="file_impuesto" name="file_licencia" title="impuesto_predial">
+                    </div>
+
+                    <!-- End Impuesto predial -->
+                    <div>&nbsp;</div>
+                    <!-- Certificado nomenclatura -->
+                    <div class="col-md-4">
+                        <label class="form-label" for="">Certificado nomenclatura:</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input class="form-control" type="file" formControlName="file_nomenclatura" name="file_licencia" title="certificado_nomenclatura">
+                    </div>
+
+                    <!-- End Certificado nomenclatura -->
+                </div>
+                <!---->
+            </div>
+            <div class="row">
+                <div class="col-md-8"></div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn green_botton">Guardar</button>
+                </div>
+                <div class="col-md-2">
+                    <button type="" class="btn orange_botton">Regresar</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

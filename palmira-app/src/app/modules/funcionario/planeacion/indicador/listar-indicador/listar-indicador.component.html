@@ -1,0 +1,58 @@
+<div>
+    <div class="title">
+        <app-form-title title="Listar indicadores creados" subtitle="" description="" size="30">
+        </app-form-title>
+    </div>
+    <div class="container">
+   
+        <app-table [arrayLabel]="arrayLabel" [arrayActions]="arrayActions" [data]="array_indicadores" searchName="nombre" maxItemsPerPage="5"></app-table>
+
+    </div>
+    <!-- <div class="button-agregar d-flex justify-content-end pe-5">
+        <button (click)="crearIndicador()" class="btn btn-secondary">+</button>
+    </div> -->
+    <!-- <table *ngIf="array_indicadores.length > 0" class="mt-5 table table-bordered table-responsive table-hover row-border hover">        <thead class="table-primary text-primary">
+            <tr class="success">
+                <th class="text-center"> Nombre </th>
+                <th class="text-center"> Estado </th>
+                <th class="text-center"> Organismo </th>
+                <th class="text-center"> Almacenar </th>
+                <th class="text-center"> Editar </th> 
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of array_indicadores, let i = index">
+                <td>
+                    <p>{{item.nombre}}</p>
+                </td>
+                <td>
+                    <p>{{item.estado}}</p>
+                </td>
+                <td>
+                    <p>{{item.dependencia}}</p>
+                </td>
+                <td>
+                    <div class="centrar">
+                        <button routerLink="/funcionario/planeacion/indicador/datos/{{item.id}}" [disabled]="estado_agregar">
+                            <i class="bi bi-check2-circle text-secondary"></i>
+                        </button>
+                    </div>
+                </td>
+                <td>
+                    <div class="centrar">
+                        <button routerLink="/funcionario/planeacion/indicador/crear/{{item.id}}" [disabled]="estado_agregar">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 37.141 37.143">
+                                <g id="Grupo_2838" data-name="Grupo 2838" transform="translate(-7485.001 -2173.217)">
+                                  <g id="Grupo_2835" data-name="Grupo 2835" transform="translate(7485.001 2173.217)">
+                                    <path id="Trazado_5316" data-name="Trazado 5316" d="M4.357,20.072A15.713,15.713,0,0,1,27.927,6.462a1.428,1.428,0,1,0,1.429-2.474,18.57,18.57,0,1,0,9.285,16.085,1.428,1.428,0,1,0-2.857,0,15.713,15.713,0,0,1-31.427,0Z" transform="translate(-1.5 -1.499)" fill="#faa434"/>
+                                  </g>
+                                  <path id="Trazado_5325" data-name="Trazado 5325" d="M18.977.229a.781.781,0,0,1,1.106,0l4.687,4.687a.781.781,0,0,1,0,1.106L9.146,21.646a.781.781,0,0,1-.262.172L1.072,24.943A.781.781,0,0,1,.056,23.928l3.125-7.812a.781.781,0,0,1,.172-.262L18.977.229ZM17.51,3.907l3.583,3.583,2.02-2.02L19.53,1.886Zm2.478,4.687L16.405,5.011,6.25,15.167v.458h.781a.781.781,0,0,1,.781.781v.781h.781a.781.781,0,0,1,.781.781v.781h.458ZM4.737,16.679l-.166.166-2.387,5.97,5.97-2.387.166-.166a.781.781,0,0,1-.508-.731V18.75H7.031a.781.781,0,0,1-.781-.781v-.781H5.468a.781.781,0,0,1-.731-.508Z" transform="translate(7497 2177.001)" fill="#faa434"/>
+                                </g>
+                              </svg>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table> -->
+</div>

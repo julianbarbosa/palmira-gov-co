@@ -1,0 +1,80 @@
+<h2>Consulta de Estratificación</h2>
+<p>Consulta por número predial nacional. Por favor ingrese los parámetros de búsqueda del predio</p>
+
+<form [formGroup]="form">
+    <fieldset class="col-12 col-md-9 col-xl-6">
+        <app-input-autocomplete-npn2 [readonly]="npnEncontrado" formControlName="npn"></app-input-autocomplete-npn2>
+        <div class="form-text">
+            El número predial nacional contiene 30 dígitos.
+        </div>
+        <div class="row justify-content-end mt-3">
+            <button type="button" class="btn btn-primary col-5 col-mb-4 col-lx-3" *ngIf="boton_consulta" (click)="consultar()">Consultar</button>
+        </div>
+    </fieldset>
+    <div *ngIf="respuesta_negativa" class="d-flex justify-content-end mt-3">
+        <button (click)="initForm()" class="btn btn-secondary col-3 mx-3">Nueva Búsqueda</button>
+    </div>
+
+    <app-table *ngIf="arrayNomenclaturas.length>0" [arrayLabel]="arrayLabel" [arrayActions]="arrayActions" [data]="arrayNomenclaturas" searchName="nomenclatura" maxItemsPerPage="10"></app-table>
+
+    <span *ngIf="arrayNomenclaturas.length>0">
+        <a class="text-secondary" (click)="nomenclaturaNoEncontrada()">Si la nomenclatura no está en la lista de clic aquí.</a>
+    </span>
+    <div class="row justify-content-end mt-3" *ngIf="npnEncontrado">
+        <button (click)="initForm()" class="btn btn-secondary col-5 col-md-4 col-xl-3 mx-3">Nueva Búsqueda</button>
+    </div>
+
+</form>
+
+<ng-template #contenido2 let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Predio no encontrado</h4>
+        <button class="close btn" aria-label="close" type="button" (click)="modal.dismiss()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <p>
+            El número predial, no se encuentra en nuestra base de datos, por favor verifíquelo o remita su consulta a la Secretaría de Planeación, también puede intentar escribir los primeros números y seleccionar la sugerencia que coincida con su criterio de búsqueda.
+        </p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="modal.close()">Salir</button>
+    </div>
+</ng-template>
+
+<ng-template #contenido3 let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Nomenclatura no encontrada</h4>
+        <button class="close btn" aria-label="close" type="button" (click)="modal.dismiss()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <p>
+            El número predial buscado, no tiene nomenclaturas asociadas, por favor dirigirse a asignación de nomenclatura.
+        </p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="modal.close()">Salir</button>
+        <a class="btn btn-primary" href="https://palmira.gov.co/planeacion/tramites/#/detalle-proceso/10" target="_blank" (click)="modal.close()">Ir al trámite</a>
+    </div>
+</ng-template>
+
+<ng-template #contenido4 let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Predio sin estratificación</h4>
+        <button class="close btn" aria-label="close" type="button" (click)="modal.dismiss()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <p>
+            La nomenclatura busacada no ha sido estratificada, por favor acercarse a la oficina
+        </p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="modal.close()">Salir</button>
+        <button type="button" class="btn btn-primary" (click)="goTo('https://palmira.gov.co/planeacion/tramites/#/detalle-proceso/10')">Ir al trámite</button>
+    </div>
+</ng-template>

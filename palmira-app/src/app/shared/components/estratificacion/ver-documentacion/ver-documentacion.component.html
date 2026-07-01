@@ -1,0 +1,29 @@
+<div class="card">
+    <div class="card-body">
+        <div class="contenido mt-5">
+            <app-form-title title="" subtitle="Revisión de documentación" description=""></app-form-title>
+            <div class="row">
+                <div class="col-12 col-md-6 mb-3 mt-4">
+                    <label>Fotocopia de la cédula del propietario</label><br>
+                    <button (click)="verDocumento('cedula_propietario')" class="btn mt-2 btn-outline-success"> <i class="bi bi-arrow-down-circle"></i> Ver archivo </button>
+                </div>
+                <div class="col-12 col-md-6 mb-3 mt-4">
+                    <label>Poder o tradición vigente (Para no propietarios)</label><br>
+                    <button (click)="verDocumento('tradicion_vigente')" class="btn mt-2 btn-outline-success"> <i class="bi bi-arrow-down-circle"></i> Ver archivo </button>
+                </div>
+                <div class="col-12 col-md-6 mb-3 mt-4">
+                    <label>Fotocopia Licencia de construcción</label><br>
+                    <button (click)="verDocumento('licencia_construccion')" class="btn mt-2 btn-outline-success"> <i class="bi bi-arrow-down-circle"></i> Ver archivo </button>
+                </div>
+                <div class="col-12 col-md-6 mb-3 mt-4">
+                    <label>Fotocopia Impuesto predial</label><br>
+                    <button (click)="verDocumento('impuesto_predial')" class="btn mt-2 btn-outline-success"> <i class="bi bi-arrow-down-circle"></i> Ver archivo </button>
+                </div>
+                <div class="col-12 col-md-6 mb-3 mt-4">
+                    <label>Certificado nomenclatura</label><br>
+                    <button (click)="verDocumento('nomenclatura')" class="btn mt-2 btn-outline-success"> <i class="bi bi-arrow-down-circle"></i> Ver archivo </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,26 @@
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-10 col-md-6 div-shadow">
+            <app-form-title title="Iniciar Sesión" subtitle="Ciudadano"></app-form-title>
+            <form (ngSubmit)="login()" [formGroup]="loginForm">
+                <div class="row">
+                    <div class="col-12">
+                        <label class="col-form-label col-form-label-sm">Correo electrónico</label>
+                        <input type="email" class="form-control form-control-sm" placeholder="email@email.com" formControlName="email">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <label class="col-form-label col-form-label-sm">Contraseña</label>
+                        <input type="password" class="form-control form-control-sm" placeholder="Ingrese contraseña" formControlName="password">
+                    </div>
+                </div>
+                <div class="row justify-content-end my-3 me-3">
+                    <a href="registrarse" class="btn btn-secondary col-6 col-sm-3 me-3" >Registrarse</a>
+                    <button type="submit" class="btn btn-primary  col-6 col-sm-3">Iniciar Sesión</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,20 @@
+<div class="form mt-4">
+    <div class="col-12">
+        <form [formGroup]="form" class="form mt-4">
+            <div formGroupName="formulario" class="row">
+                <div *ngFor="let forms of formJson; let indexforms = index" [class]="forms.size_campo">
+                    <app-input *ngIf="forms.tipo_campo=='text'" [submitted]="submitted" [type]="forms.tipo_campo" [formControlName]="forms.nombre_campo" [label]="forms.nombre_campo" [placeholder]="forms.nombre_campo">
+                    </app-input>
+                    <app-input *ngIf="forms.tipo_campo=='number'" [submitted]="submitted" [type]="forms.tipo_campo" [formControlName]="forms.nombre_campo" [label]="forms.nombre_campo" [placeholder]="forms.nombre_campo">
+                    </app-input>
+                    <app-input-file *ngIf="forms.tipo_campo=='file'" [submitted]="submitted" [type]="forms.tipo_campo" [formControlName]="forms.nombre_campo" [label]="forms.nombre_campo">
+                    </app-input-file>
+                </div>
+            </div>
+            <div class="row d-flex justify-content-end align-bottom mt-5">
+                <button class="btn btn-secondary ms-1 col-12 col-md-3 ">Cancelar</button>
+                <button (click)="almacenar()" class="btn btn-primary ms-1 col-12 col-md-3">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>

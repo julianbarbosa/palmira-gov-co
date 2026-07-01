@@ -1,0 +1,237 @@
+<div>
+    <div class="title">
+        <app-form-title title="Formulario editar indicador" subtitle="" description="" size="30">
+        </app-form-title>
+    </div>
+    <div class="buttons-stteper my-3 ">
+        <div class="row">
+            <div class="title-button col-4">
+                <p>1 Indicador</p>
+                <div class="button-verde">
+                    <button class="btn-{{position_stepper == 1?'success':'info'}}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor"
+                            class="bi bi-1-circle" viewBox="0 0 16 16">
+                            <path
+                                d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8Zm15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0ZM9.283 4.002V12H7.971V5.338h-.065L6.072 6.656V5.385l1.899-1.383h1.312Z" />
+                        </svg>
+                    </button>
+                    <div class="punto btn-{{position_stepper == 1?'success':'info'}}"></div>
+                    <div class="barra btn-{{position_stepper == 1?'success':'info'}}"></div>
+                </div>
+            </div>
+            <div class="title-button col">
+                <p>2 Variable</p>
+                <div class="button-verde">
+                    <button class="btn-{{position_stepper == 2?'success':'info'}}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor"
+                            class="bi bi-2-circle" viewBox="0 0 16 16">
+                            <path
+                                d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8Zm15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0ZM6.646 6.24v.07H5.375v-.064c0-1.213.879-2.402 2.637-2.402 1.582 0 2.613.949 2.613 2.215 0 1.002-.6 1.667-1.287 2.43l-.096.107-1.974 2.22v.077h3.498V12H5.422v-.832l2.97-3.293c.434-.475.903-1.008.903-1.705 0-.744-.557-1.236-1.313-1.236-.843 0-1.336.615-1.336 1.306Z" />
+                        </svg>
+                    </button>
+                    <div class="punto btn-{{position_stepper == 2?'success':'info'}}"></div>
+                    <div class="barra btn-{{position_stepper == 2?'success':'info'}}"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <form *ngIf="position_stepper == 1" [formGroup]="form" class="">
+        <div class="row px-5">
+            <app-form-title style="margin-left: -25px;" title="Información del indicador" subtitle="" description="" size="20"></app-form-title>
+            <div class="col-12 mb-3">
+                <app-input (focusout)="consultarExistenciaIndicadorSiglas('uno')" [submitted]="submitted" formControlName="nombre" placeholder="Ejemplo: Cantidad de árbloes por habitante" type="text" label="Nombre del indicador">
+                </app-input>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-input (focusout)="consultarExistenciaIndicadorSiglas('dos')" (keyup)="$event.target.value=$event.target.value.toUpperCase();" [submitted]="submitted" formControlName="sigla" placeholder="Ejemplo: SGT" type="text" label="Sigla"></app-input>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-select [submitted]="submitted" [options]="array_sectores" formControlName="sector" label="Sector" [readonly]="false" target="descripcion"></app-select>
+            </div>          
+            <div class="col-12 mb-3">
+                <app-text-area [submitted]="submitted" formControlName="definicion_concepto" placeholder="Definición y concepto" type="text" label="Definición y concepto"></app-text-area>
+            </div>
+            <div class="col-12 mb-3">
+                <app-input-rich [submitted]="submitted" formControlName="metodologia" placeholder="Metodología" type="text" label="Metodología"></app-input-rich>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-select [submitted]="submitted" [options]="array_unidad_medida" formControlName="unidad_medida" label="Unidad de medida" [readonly]="false" target="descripcion"></app-select>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-select [submitted]="submitted" [options]="array_sectores" formControlName="tematica" label="Temática" [readonly]="false" target="descripcion"></app-select>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-input [submitted]="submitted" formControlName="linea_base" placeholder="Ingresar valor de referencia" type="text" label="Línea base">
+                </app-input>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-select [submitted]="submitted" [options]="array_periodicidad" formControlName="periodicidad" label="Periodicidad" [readonly]="false" target="descripcion"></app-select>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-select [submitted]="submitted" [options]="array_periodicidad" formControlName="marco_temporal" label="Marco temporal" [readonly]="false" target="descripcion"></app-select>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-input [submitted]="submitted" formControlName="formula" placeholder="Fórmula" type="text" label="Fórmula"></app-input>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-select [submitted]="submitted" [options]="array_desagregacion_geografica" formControlName="desagregacion_geografica" label="Desagregación geográfica" [readonly]="false" target="descripcion"></app-select>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-input [submitted]="submitted" formControlName="meta" placeholder="Meta" type="text" label="Meta">
+                </app-input>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-select [submitted]="submitted" [options]="array_dependencias" formControlName="dependencia" label="Organismo o dependencia" [readonly]="false" target="descripcion"></app-select>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-select [submitted]="submitted" [options]="array_tipo_grafico" formControlName="tipo_grafico" label="Tipo de gráfico" [readonly]="false" target="descripcion"></app-select>
+            </div>
+        </div>
+    </form>
+    
+    <div *ngIf="position_stepper == 2">        
+        <div class="row col-12">
+            <ng-template #contenido let-modal>
+                <div class="contenido">
+                    <div class="col d-flex justify-content-end">
+                        <button (click)="reiniciar()" class=" close btn-cerrar text-end " aria-label="close " type="button " (click)="modal.dismiss() ">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    </div>
+                    <div class="modal-header ">
+                        <app-form-title *ngIf="nombres_variables.length> 0" title="{{nombres_variables[0].toUpperCase() + nombres_variables.substring(1)}}" subtitle="" description="" size="30">
+                        </app-form-title>
+                    </div>
+                    <div class="contenido modal-body">
+                        <table class="mt-5 table table-bordered table-responsive table-hover row-border hover">
+                            <thead class="table-primary text-primary">
+                                <tr class="success">
+                                    <th class="text-center"> Datos variables </th>
+                                    <th class="text-center"> Eliminar </th>
+                                    <th class="text-center"> Agregar </th>
+                                    <th class="text-center"> Ordenar </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of array_datos_variables; let i = index">
+                                    <td>{{item.nombre}}</td>
+                                    <td>
+                                        <div class="centrar">
+                                            <button (click)="eliminar('datos', i)" [disabled]="estado_agregar">
+                                                <i class="bi bi-dash-circle dash text-secondary"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="centrar">
+                                            <button>
+                                                <i class="bi bi-check-circle check text-primary"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td >
+                                        <div class="centrar" *ngIf="!(i == array_datos_variables.length-1)">
+                                            <button (click)="bajar(i)">
+                                                <i class="bi bi-arrow-down-circle text-tertiary"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">
+                                        <input [(ngModel)]="datos_variables" class="form-control form-control-sm" type="text" placeholder="Nombre variable">
+                                    </td>
+                                    <td></td>
+                                    <td>
+                                        <div class="centrar">
+                                            <button (click)="crearVariable('datos')" [disabled]="!(datos_variables.length > 0)">
+                                                <i class="bi bi-plus-circle plus text-{{!(datos_variables.length > 0)?'info':'primary'}}"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="modal-footer">
+                        <button *ngIf="!estado_editar" type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancelar</button>
+                        <button *ngIf="!estado_editar" type="button" [disabled]="!(array_datos_variables.length > 0)" class="btn btn-success" (click)="crearVariable('agregar')" (click)="modal.dismiss()">Agregar</button>
+
+                        <button *ngIf="estado_editar" (click)="abrir(null,'no_borrar')" (click)="modal.dismiss()" type="button" class="btn btn-secondary">Cancelar</button>
+                        <button *ngIf="estado_editar" (click)="abrir(null,'borrar')" (click)="modal.dismiss()" type="button" [disabled]="!(array_datos_variables.length > 0)" class="btn btn-success" (click)="crearVariable('agregar')">Editar</button>
+                    </div>
+                </div>
+            </ng-template>
+            <app-form-title style="margin-left: -25px;" title="Información variable del indicador" subtitle="" description="" size="20"></app-form-title>
+            <table class="mt-5 table table-bordered table-responsive table-hover row-border hover">
+                <thead class="table-primary text-primary">
+                    <tr class="success">
+                        <th class="text-center"> Nombre variable </th>
+                        <th class="text-center"> Eliminar </th>
+                        <th class="text-center"> Editar </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of array_nombres_variables, let i = index">
+                        <td>
+                            <p>{{item.nombre}}</p>
+                        </td>
+                        <td>
+                            <div class="centrar">
+                                <button (click)="eliminar('variables', i)" [disabled]="estado_agregar">
+                                    <i class="bi bi-dash-circle dash text-secondary"></i>
+                                </button>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="centrar">
+                                <button class="text-primary" (click)="modal.open(contenido, {size : 'xl'})" (click)="abrir(i, null)" [disabled]="estado_agregar" (click)="estado_editar = true">
+                                    <svg class="text-primary" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 37.141 37.143">
+                                        <g id="Grupo_2839" data-name="Grupo 2839"
+                                            transform="translate(-7485.001 -2173.217)">
+                                            <g id="Grupo_2835" data-name="Grupo 2835"
+                                                transform="translate(7485.001 2173.217)">
+                                                <path id="Trazado_5316" data-name="Trazado 5316"
+                                                    d="M4.357,20.072A15.713,15.713,0,0,1,27.927,6.462a1.428,1.428,0,1,0,1.429-2.474,18.57,18.57,0,1,0,9.285,16.085,1.428,1.428,0,1,0-2.857,0,15.713,15.713,0,0,1-31.427,0Z"
+                                                    transform="translate(-1.5 -1.499)" fill="#00a26f" />
+                                            </g>
+                                            <path id="Trazado_5324" data-name="Trazado 5324"
+                                                d="M25.725,3.22a.944.944,0,0,1,0,1.333l-1.97,1.972L19.977,2.748,21.947.776a.944.944,0,0,1,1.335,0l2.442,2.442ZM22.419,7.859,18.642,4.082,5.773,16.952a.944.944,0,0,0-.229.37l-1.52,4.56a.472.472,0,0,0,.6.6l4.56-1.52a.944.944,0,0,0,.37-.227L22.419,7.861Z"
+                                                transform="translate(7494.65 2176.832) rotate(10)" fill="#00a26f" />
+                                        </g>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-center">
+                            <!-- <input (blur)="escribiendo()" (keyup)="escribiendo()" class="form-control form-control-sm" list="opciones" placeholder="Nombre variable" ngbTypeahead="search" [(ngModel)]="nombres_variables" type="text"> -->
+                            <input (blur)="escribiendo()" (keyup)="escribiendo()" class="form-control form-control-sm" list="opciones" placeholder="Nombre variable" [(ngModel)]="nombres_variables" type="text">
+                            <datalist class="editar-opciones" id="opciones">
+                                <option  *ngFor="let item of array_opciones" value="{{item.nombre}}">
+                            </datalist>
+                        </td>
+                        <td></td>
+                        <td>
+                            <div class="centrar">
+                                <button [disabled]="!(nombres_variables.length > 2)" (click)="modal.open(contenido, {size : 'xl'})" (click)="consultarOpcionesVariables()">
+                                    <i
+                                        class="bi bi-plus-circle plus text-{{!(nombres_variables.length > 2)?'info':'primary'}}"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end mt-3 ">
+        <button *ngIf="position_stepper !=1 " (click)="changeStepper(-1) " class="btn btn-secondary me-2 ">Anterior</button>
+        <button *ngIf="position_stepper==1 " (click)="clear()" class="btn btn-secondary me-2 ">Cancelar</button>
+        <button *ngIf="position_stepper==1" (click)="changeStepper(1)" class="btn btn-success ">Siguiente</button>
+        <button *ngIf="position_stepper==2 " [disabled]="!(array_nombres_variables.length > 0)" (click)="almacenar() " class="btn btn-success ">Guardar</button>
+    </div>
+</div>

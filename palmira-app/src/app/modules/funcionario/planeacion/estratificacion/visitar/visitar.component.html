@@ -1,0 +1,194 @@
+<div class="">
+    <h2>Registro de Visita Estratificación</h2>
+    <p>Como visitador podré agregar al proceso de Estratificación la documentación de la visita.</p>
+    <div>
+      &nbsp;
+    </div>
+  </div>
+  <div class="starter-template">
+    <form>
+      <div class="form-group">
+        <div class="col-md-3">
+          <!--<img [src]="file" alt="" height="150px" width="150px">-->
+        </div>
+        <div class="row">
+          <h3>Información solicitante</h3>
+          <div>
+            &nbsp;
+          </div><!-- Información solicitante -->
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label" for="">Identificación:</label> 
+              <input disabled class="form-control" type="text" id=""
+              placeholder="{{info_solicitud?.persona.identificacion}}" value="">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="">Nombre y apellidos:</label> <input disabled class="form-control" type="text" id="" 
+              placeholder="{{info_solicitud?.persona.nombre}} {{info_solicitud?.persona.apellido}}">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="">Dirección de notificación:</label> <input disabled class="form-control" type="text" id="" 
+              placeholder="{{info_solicitud?.persona.direccion}}">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <!-- Radio botton Urbano / Rural -->
+            <div class="mb-3">
+              <label class="form-label" for="">Correo electrónico:</label> 
+              <input disabled class="form-control" type="text" id="" 
+              placeholder="{{info_solicitud?.persona.email}}">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="">Celular:</label> <input disabled class="form-control" type="text" id="" 
+              placeholder="{{info_solicitud?.persona.telefono}}">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="">Teléfono fijo:</label> <input disabled class="form-control" type="text" id="" 
+              placeholder="{{info_solicitud?.persona.telefono_fijo}}">
+            </div>
+          </div><!-- End Información solicitante -->
+          <!-- Información predio -->
+          <div class="row">
+            <h3>Información predio</h3>
+            <div>
+              &nbsp;
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label" for="">Número predial:</label> <input disabled class="form-control" type="text" id="" placeholder="{{info_solicitud?.info_predio.numero_predial}}">
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="">Dirección predio:</label> <input disabled class="form-control" type="text" id="" placeholder="{{info_solicitud?.info_predio.direccion_predio}}">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label" for="">Ubicación:</label><br>
+                <div>
+                  <span><select disabled class="form-select" name="" id="">
+                    <option disabled selected>
+                      {{info_solicitud?.info_predio.zona}}
+                    </option>
+                  </select></span>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="">Barrio / Corregimiento:</label><br>
+                <div>
+                  <span><select disabled class="form-select" name="" id="">
+                    <option disabled selected>
+                      {{info_solicitud?.barrio}}
+                    </option>
+                  </select></span>
+                </div>
+              </div>
+            </div>
+          </div><!-- End información predio -->
+          <div class="card bg-light text-dark">
+            <div class="card-body">
+                <!-- Ver documentos -->
+          <div class="row mb-3">
+            <h3>Documentos Adjuntos</h3>
+            <div>
+              &nbsp;
+            </div>
+            <div class="col-md-6">
+                <!-- CC  -->
+            <div class="col-md-12">
+                <label class="form-label" for="">Fotocopia de la cédula del propietario:</label>
+              </div>
+              <div class="col-md-8">
+                <button class="btn gray_botton" name="file_cc" title="fotocopia_cc">
+                  <a href="{{urls?.fotocopia_cc}}">                  
+                    <i class="bi bi-eye"></i> Ver archivo
+                  </a>
+                </button>
+              </div><!-- End CC -->
+              <div>
+                &nbsp;
+              </div>
+              <!-- Poder o tradición vigente -->
+              <div class="col-md-12 form-group" *ngIf="urls?.poder!=null">
+                <label class="form-label">Poder o tradición vigente (Para no propietarios):</label>
+              </div>
+              <div class="col-md-8" *ngIf="urls?.poder!=null">
+                  <button class="btn gray_botton" name="poder" title="poder">
+                    <a href="{{urls?.poder}}">
+                      <i class="bi bi-eye"></i> Ver archivo
+                    </a>
+                  </button>
+              </div><!-- End Poder o tradición vigente -->
+              <div>
+                &nbsp;
+              </div><!-- Licencia de contrucción -->
+              <div class="col-md-12">
+                <label class="form-label" for="">Fotocopia Licencia de construcción:</label>
+              </div>
+              <div class="col-md-8">
+                  <button class="btn gray_botton" name="file_licencia" title="licencia_construccion">
+                    <a href="{{urls?.licencia_construccion}}">
+                      <i class="bi bi-eye"></i> Ver archivo
+                    </a>
+                    </button>
+              </div><!-- End Licencia de contrucción -->
+            </div>
+            <div class="col-md-6">
+                <!-- Impuesto predial -->
+            <div class="col-md-12">
+                <label class="form-label" for="">Fotocopia Impuesto predial:</label>
+              </div>
+              <div class="col-md-8">
+                  <button class="btn gray_botton" name="file_licencia" title="impuesto_predial">
+                    <a href="{{urls?.impuesto_predial}}">
+                      <i class="bi bi-eye"></i> Ver archivo
+                    </a>
+                    </button>
+              </div><!-- End Impuesto predial -->
+              <div>
+                &nbsp;
+              </div><!-- Certificado nomenclatura -->
+              <div class="col-md-12" *ngIf="urls?.certificado_nomenclatura!=null">
+                <label class="form-label" for="">Certificado nomenclatura:</label>
+              </div>
+              <div class="col-md-8" *ngIf="urls?.certificado_nomenclatura!=null">
+                <button class="btn gray_botton" name="certificado_nomenclatura" title="certificado_nomenclatura">
+                  <a href="{{urls?.certificado_nomenclatura}}">
+                    <i class="bi bi-eye"></i> Ver archivo
+                  </a>
+                </button>
+              </div><!-- End Certificado nomenclatura -->
+            </div>
+            <div>
+              &nbsp;
+            </div>
+          </div>
+          <!-- End ver documentos-->
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            &nbsp;
+          </div>
+          <!-- Formulario aprueba/no aprueba -->
+          <form [formGroup]="formVisita" (ngSubmit)="asignarVisita()">
+                <app-input-file formControlName="documento_visita" type="file" label="Documento Visita"></app-input-file>
+                <app-input-file formControlName="concepto_tecnico" type="file" label="Concepto Técnico"></app-input-file>
+                <app-input-file formControlName="calculo_estrato" type="file" label="Cálculo de Estrato"></app-input-file>
+                <button type="button" class="btn btn-primary mt-2">Guardar</button>
+          </form>
+          <!-- End Formulario aprueba/no aprueba-->
+        
+          <!-- End Formulario no se aprueba -->
+        </div> <br>
+        <div class="row">
+          <div class="col-md-8"></div>
+          <div class="col-md-2">
+          </div>
+          <div class="col-md-2">
+            <button type="" class="btn btn-secondary" routerLink="{{misTareas}}">Regresar</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>

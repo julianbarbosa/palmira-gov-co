@@ -1,0 +1,5 @@
+
+<app-form-title title="Trámites y Servicios" subtitle="Lista" description="Permite visualizar la lista de  trámites y servicios."></app-form-title>
+<div class="container">
+    <app-table (order)="ordenarBy($event)" [arrayLabel]="arrayLabel" [data]="data" [arrayActions]="arrayActions"></app-table>
+</div>

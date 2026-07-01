@@ -1,0 +1,110 @@
+<h1>{{proceso.nombre}}</h1>
+<div class="accordion" id="accordionExample">
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="headingOne">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+          Organismo
+        </button>
+      </h2>
+      <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+        <div class="accordion-body">
+          <strong>{{proceso.dependencia.nombre}}</strong>          
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="dirigido">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDirigido" aria-expanded="false" aria-controls="dirigido">
+          Dirigido a
+        </button>
+      </h2>
+      <div id="collapseDirigido" class="accordion-collapse collapse" aria-labelledby="dirigido" data-bs-parent="#accordionExample">
+        <div class="accordion-body" [innerHTML]="proceso.dirigido_a">
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="descripcion">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDecripcion" aria-expanded="false" aria-controls="descripcion">
+          Descripción
+        </button>
+      </h2>
+      <div id="collapseDecripcion" class="accordion-collapse collapse" aria-labelledby="descripcion" data-bs-parent="#accordionExample">
+        <div class="accordion-body" [innerHTML]="proceso.descripcion">
+          
+        </div>
+      </div>
+    </div>    
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="requisitos">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRequisitos" aria-expanded="false" aria-controls="requisitos">
+            Requisitos
+          </button>
+        </h2>
+        <div id="collapseRequisitos" class="accordion-collapse collapse" aria-labelledby="requisitos" data-bs-parent="#accordionExample">
+          <div class="accordion-body" [innerHTML]="proceso.requisitos">
+            
+          </div>
+        </div>
+    </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="formulario">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFormulario" aria-expanded="false" aria-controls="formulario">
+            Formulario de Solicitud
+          </button>
+        </h2>
+        <div id="collapseFormulario" class="accordion-collapse collapse" aria-labelledby="formulario" data-bs-parent="#accordionExample">
+          <div class="accordion-body">
+            <a [href]="proceso.url_formulario" class="btn btn-secondary" target="_blank">Descargar Formulario</a>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="procedimiento">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseProcedimiento" aria-expanded="false" aria-controls="procedimiento">
+            Procedimiento
+          </button>
+        </h2>
+        <div id="collapseProcedimiento" class="accordion-collapse collapse" aria-labelledby="procedimiento" data-bs-parent="#accordionExample">
+          <div class="accordion-body" [innerHTML]="proceso.procedimiento">
+            
+          </div>
+        </div>
+      </div>      
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="instructivo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstructivo" aria-expanded="false" aria-controls="instructivo">
+            Instructivo
+          </button>
+        </h2>
+        <div id="collapseInstructivo" class="accordion-collapse collapse" aria-labelledby="instructivo" data-bs-parent="#accordionExample">
+          <div class="accordion-body">
+            <a [href]="proceso.url_proceso" class="btn btn-secondary" target="_blank">Descargar Instructivo</a>
+          </div>
+        </div>
+      </div>      
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="costo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCosto" aria-expanded="false" aria-controls="costo">
+            Costo
+          </button>
+        </h2>
+        <div id="collapseCosto" class="accordion-collapse collapse" aria-labelledby="costo" data-bs-parent="#accordionExample">
+          <div class="accordion-body"  [innerHTML]="proceso.costo">
+           
+          </div>
+        </div>
+      </div>
+      
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="puntoAtencion">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePuntoAtencion" aria-expanded="false" aria-controls="puntoAtencion">
+            Punto de Atención
+          </button>
+        </h2>
+        <div id="collapsePuntoAtencion" class="accordion-collapse collapse" aria-labelledby="puntoAtencion" data-bs-parent="#accordionExample">
+          <div class="accordion-body" [innerHTML]="proceso.punto_atencion">
+          </div>
+        </div>
+      </div>      
+  </div>

@@ -1,0 +1,30 @@
+<div>
+    <div class="title">
+        <app-form-title title="{{ datos_indicador.nombre }}" subtitle="" description="" size="30">
+        </app-form-title>
+    </div>
+    <form [formGroup]="form">
+        <div class="row">
+            <div class="col-12 col-md-6 mb-3">
+                <app-select [submitted]="submitted" [options]="years" formControlName="year" label="Año" [readonly]="false"></app-select>
+            </div>
+            <div *ngIf="datos_indicador.codigo != 'anual'" class="col-12 col-md-6 mb-3">
+                <app-select [submitted]="submitted" [options]="array_ciclos" label="Semestre" target="descripcion" formControlName="ciclo" label="{{ datos_indicador.codigo }}" [readonly]="false"></app-select>
+            </div>
+            <div class="col-12 mb-3">
+                <app-input [submitted]="submitted" formControlName="fuente_datos" placeholder="Fuente de datos" type="text" label="Fuente de datos">
+                </app-input>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+                <app-input-file formControlName="archivo_formulario" type="file" label="Seleccionar archivo csv"></app-input-file>
+            </div>
+            <div class="col-12 col-md-6 mb-3 text-center descargar">
+                <p (click)="descargarArchivo()" class="text-secondary text-decoration-underline mt-4">Descargar archivo base</p>
+            </div>
+        </div>
+        <div class="d-flex justify-content-end mt-3 ">
+            <button (click)="cancelar()" class="btn btn-secondary me-2 ">Cancelar</button>
+            <button (click)="almacenar()" class="btn btn-success ">Almacenar</button>
+        </div>
+    </form> 
+</div>

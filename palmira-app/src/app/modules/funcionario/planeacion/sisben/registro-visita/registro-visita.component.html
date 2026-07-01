@@ -1,0 +1,29 @@
+<div *ngIf="estado" class="p-3">
+    <app-form-title title="Listar Visita" subtitle="Registros del visitador" description=""></app-form-title>
+    <h2 class="mt-4">No: {{id}}</h2>
+    <p>Nombre visitador: {{array_encuestador[0].nombre_encuestador}} {{array_encuestador[0].apellido_encuestador}}</p>
+    <p>Fecha visita: {{array_encuestador[0].fecha_visita}}</p>
+    <form [formGroup]="form">
+        <ng-template #contenido let-modal>
+            <div class="modal-header">
+                <h4 class="modal-title" id="modal-basic-title">Estado de la Encuesta</h4>
+                <button type="button" class="close btn" (click)="conta=0" (click)="modal.dismiss()"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <p>Fecha de visita: {{array_encuestador[0].fecha_visita}}</p>
+                <p>solicitante: {{persona['nombre']}} {{persona['apellido']}}</p>
+                <p>identificación: {{persona['identificacion']}}</p>
+
+                <app-input formControlName="fecha_entrega" type="date" placeholder="dd / mm / yy" label="Fecha de entrega"></app-input>
+                <app-select [options]="array_estado" formControlName="estado" label="Estado" target="descripcion" output="object"></app-select>
+                <app-select *ngIf="form.value.estado && form.value.estado.codigo == 'no-efectiva'" [options]="array_motivo" formControlName="motivo" target="descripcion" label="Motivo"></app-select>
+                <app-input *ngIf="form.value.estado && form.value.estado.codigo == 'efectiva'" formControlName="fecha_notificacion" type="date" placeholder="dd / mm / yy" label="Fecha de notificación"></app-input>
+                <app-text-area formControlName="observacion" label="Observaciones"></app-text-area>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" (click)="almacenar()" (click)="modal.dismiss()" class="btn btn-success">Enviar</button>
+            </div>
+        </ng-template>
+    </form>
+    <app-table [arrayLabel]="arrayLabel" maxItemsPerPage=10 [data]="array_solicitantes" [arrayActions]="arrayActions" searchName="numero_ficha"></app-table>
+</div>

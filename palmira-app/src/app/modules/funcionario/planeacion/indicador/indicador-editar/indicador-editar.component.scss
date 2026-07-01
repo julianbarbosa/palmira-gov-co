@@ -1,0 +1,93 @@
+.buttons-stteper .title-button button {
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    border: none;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.title {
+    margin-top: 30px;
+}
+
+.button-verde {
+    margin-top: -15px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.button-verde .punto {
+    position: absolute;
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 40px;
+    left: 35px;
+}
+
+.button-verde .barra {
+    position: absolute;
+    display: block;
+    width: 40px;
+    height: 6px;
+    border-radius: 40px;
+    left: 46px;
+}
+
+.btn-agregar {
+    border-radius: 50%;
+    display: flex;
+    width: 35px;
+    height: 35px;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-agregar p {
+    color: #ffffff;
+    font-size: 2rem;
+    margin-top: 15px;
+}
+
+.close {
+    border-radius: 50%;
+    height: 35px;
+    width: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close span {
+    color: #ffffff;
+    font-size: 2rem;
+    margin-top: -5px;
+}
+
+.centrar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.centrar button {
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+}
+
+.btn-cerrar {
+    border: none;
+    background-color: transparent;
+    width: 35px;
+    height: 35px;
+}
+
+.btn-cerrar i {
+    font-size: 1.5rem;
+}

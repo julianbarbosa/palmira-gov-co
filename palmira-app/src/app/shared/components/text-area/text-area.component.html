@@ -1,0 +1,7 @@
+<label class="col-form-label col-form-label-sm">
+    {{label}}
+</label>
+<textarea class="form-control form-control-sm" [placeholder]="placeholder" [formControl]="control" [class.control-error]="control && control.invalid && control.touched"></textarea>
+<div class="validation-error" *ngIf="control && control.invalid && (control.touched || submitted)">
+    El campo es requerido
+</div>

@@ -1,0 +1,80 @@
+
+<div *ngIf="data && data.length>0" id="tablaconbusqueda">
+    <div>
+        <div class="row justify-content-center my-4">
+            <div class="col-8">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Buscar..." [(ngModel)]="search">
+                    <div class="input-group-text btn-primary" id="btnGroupAddon" (click)="find()">
+                        <i class="bi bi-search"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <table class="mt-5 table table-bordered table-responsive table-hover">
+        <thead class="table-primary text-primary">
+            <tr class="success"> 
+                <th *ngFor="let label of arrayLabel" [style]="'width:'+label.width" class="text-center">
+                    <span>{{label.title}}</span>
+                    <a class="float-end" ngbTooltip="Ordenar" (click)="sort(label.name)">
+                        <i class=" bi bi-sort-alpha-down-alt" *ngIf="label.name!==lastSortAttName" ></i>
+                        <i [ngClass]="{'text-secondary': lastSortAttName==label.name}" class="float-end bi bi-sort-alpha-down-alt" *ngIf="orderSort==1 && label.name==lastSortAttName" ></i>
+                        <i [ngClass]="{'text-secondary': lastSortAttName==label.name}" class="float-end bi bi-sort-alpha-up-alt" *ngIf="orderSort==-1 && label.name==lastSortAttName" ></i>
+                    </a>
+                </th>
+                <th>
+                    Acciones
+                </th>
+            </tr>
+        </thead>
+        
+        <tbody *ngIf="formControlName==null">            
+            <tr *ngFor="let item of data">
+                <td *ngFor="let label of arrayLabel" [innerHTML]="item[label.name]"></td>
+                <td class="text-center">
+                    <span *ngFor="let action of arrayActions">
+                        <a [href]="action.link+item.id" *ngIf="action.link" >
+                            <i [class]="action.icon" ></i>
+                        </a>
+                        <a [href]="item[action.link_var]+item.id" *ngIf="action.link_var" >
+                            <i [class]="action.icon" ></i>
+                        </a>
+                        <a *ngIf="action.click" (click)="callFunction(action.click, item.id)">
+                            <i [class]="action.icon" class="text-secondary" ></i>
+                            <span *ngIf="!item.id">
+                                No existe un ID
+                            </span>
+                        </a>
+                    </span>
+                </td>
+            </tr>
+        </tbody>
+        <tbody *ngIf="formControlName!==null">
+            <tr *ngFor="let item of data | filter: search : pageNumber : maxItemsPerPage : searchName">
+                <td *ngFor="let label of arrayLabel" [innerHTML]="item[label.name]"></td>
+                <td>
+                    <input class="form-check-input mt-0" type="checkbox" value="" aria-label="Selecciona este elemento" [(ngModel)]="checkedArray[item.index]" (ngModelChange)="update()">
+                </td>
+            </tr>
+        </tbody>
+    </table>   
+    <div class="row justify-content-center">
+        <nav class="col-4">
+            <ul class="pagination">
+                <li class="page-item" [class.disabled]="pageNumber==1"><a class="page-link" (click)="setPage(pageNumber-1)">&laquo;</a></li>
+                <li class="page-item" *ngFor="let loop of counter((total/maxItemsPerPage) | ceil); let i=index" [class.active]="pageNumber==i+1">
+                    <a class="page-link" (click)="setPage(i+1)" *ngIf="i>=pageNumber-3 && i<pageNumber+2">{{i+1}}</a></li>
+                <li class="page-item">
+                <li class="page-item" [class.disabled]="pageNumber==((total/maxItemsPerPage) | ceil)"><a class="page-link" (click)="setPage(pageNumber+1)">&raquo;</a></li>
+            </ul>
+        </nav>
+    </div>
+</div>
+<!-- -->
+<div *ngIf="!data || data.length==0" id="tablaconbusqueda">
+    <div class="alert alert-info " role="alert">
+        <h3>No hay registros para mostrar</h3>
+    </div>
+</div>
+

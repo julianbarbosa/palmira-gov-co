@@ -1,0 +1,129 @@
+<app-form-title title="Registro" subtitle="Ciudadano" description="Permite registrar y caracterizar al ciudadano."></app-form-title>
+<div class="container-sm">
+    <form [formGroup]="registroForm" (ngSubmit)="submit()"  >
+        <div class="row row-cols-1 row-cols-sm-2">
+            <div class="col" >
+                <label class="col-form-label col-form-label-sm">
+                    Tipo Identificación
+                </label>
+                <select class="form-select form-select-sm" formControlName="tipoIdentificacionId">
+                    <option *ngFor="let tipoIdentificacion of arrayTipoIdentificacion" [value]="tipoIdentificacion.id" >
+                        {{tipoIdentificacion.nombre}}
+                    </option> 
+                </select>
+            </div>
+            <div class="col" >
+                <label class="col-form-label col-form-label-sm" >
+                    Identificación
+                </label>
+                <input type="text" class="form-control form-control-sm" placeholder="Número de Identificación" formControlName="identificacion">
+                <div class="validation-error" *ngIf="registroForm.get('identificacion').invalid && registroForm.get('identificacion').touched">
+                    La identificación debe tener más de 3 digitos.
+                </div>
+            </div>
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2">
+            <div class="col" >
+                <label class="col-form-label col-form-label-sm">
+                    Nombres
+                </label>
+                <input type="text" class="form-control form-control-sm" placeholder="Nombres" formControlName="nombre">
+                <div class="validation-error" *ngIf="registroForm.get('nombre').invalid && registroForm.get('nombre').touched">
+                    El nombre debe tener más de 3 digitos.
+                </div>
+            </div>
+            <div class="col" >
+                <label class="col-form-label col-form-label-sm">
+                    Apellidos
+                </label>
+                <input type="text" class="form-control form-control-sm" placeholder="Apellidos" formControlName="apellido">
+                <div class="validation-error" *ngIf="registroForm.get('apellido').invalid && registroForm.get('apellido').touched">
+                    El apellido debe tener más de 3 digitos.
+                </div>
+            </div>
+            
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2">
+            <div class="col">
+                <label class="col-form-label col-form-label-sm">Sexo</label>
+                <select class="form-select form-select-sm" formControlName="sexoId">
+                    <option value=null hidden>Seleccione</option>
+                    <option *ngFor="let sexo of arraySexo" [value]="sexo.codigo">
+                        {{sexo.nombre}}
+                    </option> 
+                </select>
+                <div class="validation-error" *ngIf="registroForm.get('sexoId').invalid && registroForm.get('sexoId').touched">
+                    El sexo es requerido
+                </div>
+            </div>
+            <div class="col" >
+                <label class="col-form-label col-form-label-sm">Fecha de Nacimiento</label> 
+                <input type="date" class="form-control form-control-sm" placeholder="Fecha de nacimiento" formControlName="fechaNacimiento" min="{{minDate | date:'yyyy-MM-dd'}}" max="{{maxDate | date:'yyyy-MM-dd'}}">
+                <div class="validation-error" *ngIf="registroForm.get('fechaNacimiento').invalid && registroForm.get('fechaNacimiento').touched">
+                    La fecha de nacimiento es requerida
+                </div>
+            </div>
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2">
+            <div class="col">
+                <label class="col-form-label col-form-label-sm">Teléfono movil</label> 
+                <input type="number" class="form-control form-control-sm" placeholder="Número de celular." min="0" formControlName="telefonoMovil">
+                <div class="validation-error" *ngIf="registroForm.get('telefonoMovil').invalid && registroForm.get('telefonoMovil').touched">
+                    El teléfono movil es requerido
+                </div>
+            </div>
+            <div class="col">
+                <label class="col-form-label col-form-label-sm">Correo electrónico</label> 
+                <input type="email" class="form-control form-control-sm" placeholder="email@email.com" formControlName="correoElectronico">
+                <div class="validation-error" *ngIf="registroForm.get('correoElectronico').invalid && registroForm.get('correoElectronico').touched">
+                    El correo electrónico es requerido
+                </div>
+            </div>
+            
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2">
+            <div class="col" >
+                <label class="col-form-label col-form-label-sm">Dirección</label> 
+                <input type="text" class="form-control form-control-sm" placeholder="Ingrese la dirección" formControlName="direccion">
+                <div class="validation-error" *ngIf="registroForm.get('direccion').invalid && registroForm.get('direccion').touched">
+                    La dirección es requerida
+                </div>
+            </div>
+            <div class="col" >
+                <app-input-autocomplete-barrio formControlName="barrioId"></app-input-autocomplete-barrio>
+                
+                <!-- <label class="col-form-label col-form-label-sm">Barrio</label> 
+                <select class="form-select form-select-sm" formControlName="barrioId">
+                    <option value=null hidden>Seleccione</option>
+                    <option *ngFor="let barrio of arrayBarrio" [value]="barrio.id" >
+                        {{barrio.nombre}}
+                    </option> 
+                </select>
+                <div class="validation-error" *ngIf="registroForm.get('barrioId').invalid && registroForm.get('barrioId').touched">
+                    El barrio es requerido
+                </div> -->
+            </div>
+        </div>
+        
+        <div class="row row-cols-1 row-cols-sm-2">
+            <div class="col">
+                <label class="col-form-label col-form-label-sm">Contraseña</label> 
+                <input type="password" class="form-control form-control-sm" placeholder="8 caracteres con mayusculas, minusculas y números." formControlName="contrasena" >
+                <div class="validation-error" *ngIf="registroForm.get('contrasena').invalid && registroForm.get('contrasena').touched">
+                    La contraseña es requerida debe contener 8 caracteres, debe contener al menos una letra en mayúscula, una minúscula y un número.
+                </div>
+            </div>
+            <div class="col" >
+                <label class="col-form-label col-form-label-sm">Confirmar contraseña</label> 
+                <input type="password" class="form-control form-control-sm" placeholder="Confirme su contraseña" formControlName="confirmarContrasena">                
+                <div class="validation-error" *ngIf="registroForm.get('confirmarContrasena').invalid && registroForm.get('confirmarContrasena').touched">
+                    La confirmación debe ser igual a la contraseña
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-end mt-5">
+            <a href="/" class="btn btn-secondary col-2 me-3" >Cancelar</a>
+            <button type="submit" [disabled]="registroForm.invalid" class="btn btn-primary  col-2" >Guardar</button>
+        </div>
+    </form>
+</div>

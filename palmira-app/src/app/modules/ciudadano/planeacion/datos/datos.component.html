@@ -1,0 +1,43 @@
+<app-carousel [array_images]="array_images"></app-carousel>
+
+<div class="col-auto text-center pt-5">
+    <h1>Datos Alcaldía Municipal Palmira</h1>
+    <p>
+        EL portal de datos tiene como propósito difundir información estadística de calidad en 15 sectores del Municipio de Palmira; con estos indicadores buscamos aportar a los diferentes gremios, entidades y el público en general herramientas para la toma de decisiones y un marco de referencia para diversas áreas del conocimiento. 
+        La recopilación de esta información ha sido un esfuerzo conjunto de la Secretaría de Planeación Municipal y la Cámara de comercio de Palmira.    
+    </p>
+</div>     
+
+<!-- <div class="row pt-5">
+    <div *ngFor="let indicador of arrayMainIndicadores" class="col-3">
+        <app-box-indicador [valor]="indicador.valor" [nombre]="indicador.nombre" [img]="indicador.img"></app-box-indicador>
+    </div>
+</div> -->
+
+
+<div id="nav-container-top"></div>
+<nav id="nav-container" class="navbar navbar-sticky  sticky-top navbar-expand-lg navbar-light bg-light bg-gradient nav-dependencia">
+    <!-- <div class="row">
+      <a class="navbar-brand col-2" *ngFor="let dependencia of arrayMainDependencias" [hiddenn]="dependencia.indicadores.length==0">
+        <app-box-dependencia [nombre]="dependencia.descripcion"  [img]="dependencia.valor" [color]="sectorSeleccionado.codigo==dependencia.codigo?'primary':'secondary'" (click)="seleccionarSector(dependencia)"></app-box-dependencia>
+      </a>
+    </div> -->
+    <div *ngIf="arrayMainDependencias" class="col-12">
+        <ngb-carousel class="full-width" ng-version="13.0.3">
+            <ng-template ngbSlide  *ngFor='let loop3 of counter(arrayMainDependencias.length/4 | ceil) ;let i= index'>
+                <div class="row mx-5">
+                    <app-box-dependencia class="col-3" [nombre]="arrayMainDependencias[i*4].descripcion"  [img]="arrayMainDependencias[i*4].valor" [color]="sectorSeleccionado.codigo==arrayMainDependencias[i*4].codigo?'primary':'secondary'" (click)="seleccionarSector(arrayMainDependencias[i*4])"></app-box-dependencia>
+                    <app-box-dependencia *ngIf="arrayMainDependencias[i*4+1]" class="col-3" [nombre]="arrayMainDependencias[i*4+1].descripcion"  [img]="arrayMainDependencias[i*4+1].valor" [color]="sectorSeleccionado.codigo==arrayMainDependencias[i*4+1].codigo?'primary':'secondary'" (click)="seleccionarSector(arrayMainDependencias[i*4+1])"></app-box-dependencia>
+                    <app-box-dependencia *ngIf="arrayMainDependencias[i*4+2]" class="col-3" [nombre]="arrayMainDependencias[i*4+2].descripcion"  [img]="arrayMainDependencias[i*4+2].valor" [color]="sectorSeleccionado.codigo==arrayMainDependencias[i*4+2].codigo?'primary':'secondary'" (click)="seleccionarSector(arrayMainDependencias[i*4+2])"></app-box-dependencia>
+                    <app-box-dependencia *ngIf="arrayMainDependencias[i*4+3]" class="col-3" [nombre]="arrayMainDependencias[i*4+3].descripcion"  [img]="arrayMainDependencias[i*4+3].valor" [color]="sectorSeleccionado.codigo==arrayMainDependencias[i*4+3].codigo?'primary':'secondary'" (click)="seleccionarSector(arrayMainDependencias[i+3])"></app-box-dependencia>
+                </div>
+            </ng-template>
+        </ngb-carousel>
+    </div>
+</nav>
+
+<div *ngFor="let indicador of arrayMainIndicadores">
+    <app-box-indicador [id]="indicador.id"></app-box-indicador>
+</div>
+<!-- <app-box-indicador id="53"></app-box-indicador>
+<app-box-indicador id="51"></app-box-indicador> -->

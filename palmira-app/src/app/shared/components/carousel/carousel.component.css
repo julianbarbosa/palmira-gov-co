@@ -1,0 +1,27 @@
+.carousel-item {
+    height: 20vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.picsum-img-wrapper>img{
+    width: 100%;
+}
+.aria-activedescendant{
+    display: none !important;
+}
+.sr-only{
+    text-decoration: aqua;
+}
+
+.__web-inspector-hide-shortcut__, .__web-inspector-hide-shortcut__ *, .__web-inspector-hidebefore-shortcut__::before, .__web-inspector-hideafter-shortcut__::after{
+    display: none !important;
+}
+
+.carousel-control-prev, .carousel-control-next {
+
+    width: 2% !important;
+    background-color: #00a26f; 
+    transition: opacity 2.0s ease !important;
+}

@@ -1,0 +1,42 @@
+.nav-item {
+    font-size: 0.9em;
+    font-weight: 600;
+    text-transform: capitalize !important;    
+    font-style: normal !important;
+    color: #737876;
+}
+.nav-titulo{
+    font-style: normal;
+}
+h5{
+    font-size: 1.2 em;
+    font-family: "gotham-bold";
+    color: #00a26f;
+
+}
+.carousel-item {
+    height: 20vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.picsum-img-wrapper>img{
+    width: 100%;
+}
+.aria-activedescendant{
+    display: none !important;
+}
+.sr-only{
+    text-decoration: aqua;
+}
+
+.__web-inspector-hide-shortcut__, .__web-inspector-hide-shortcut__ *, .__web-inspector-hidebefore-shortcut__::before, .__web-inspector-hideafter-shortcut__::after{
+    display: none !important;
+}
+
+.carousel-control-prev, .carousel-control-next {
+    width: 5% !important; 
+    transition: opacity 1.0s ease !important;
+}
+

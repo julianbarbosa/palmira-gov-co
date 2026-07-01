@@ -1,0 +1,35 @@
+<app-form-title *ngIf="mostrat_todo" title="Revisión de Estratificación" subtitle="" description="Permite realizar la asignación de visita de una estratificación."></app-form-title>
+<app-informacion *ngIf="mostrat_todo" [soloLectura]="true" [instancia_id]="instancia_id"></app-informacion>
+<app-ver-documentacion *ngIf="mostrat_todo" [instancia_id]="instancia_id"></app-ver-documentacion>
+<form class="mt-4" [formGroup]="aprobacion">
+    <label>¿Se aprueba la solicitud?</label><br>
+    <input type="radio" value="si" formControlName="aprobacion_solicitud">
+    <label class="me-3 ms-1">Si</label>
+    <input type="radio" value="no" formControlName="aprobacion_solicitud">
+    <label class="ms-1">No</label>
+</form>
+<div *ngIf="aprobacion.value.aprobacion_solicitud == 'no'" class="card">
+    <div class="card-body">
+        <form [formGroup]="form">
+            <div class="col-12">
+                <app-input formControlName="asunto" placeholder="Dirección de notificación" type="text" label="Asunto"></app-input>
+            </div>
+            <div class="col-12 mt-3">
+                <app-input-file formControlName="archivo" type="file" label="Adjuntar archivo"></app-input-file>
+            </div>
+        </form>
+    </div>
+</div>
+<div *ngIf="aprobacion.value.aprobacion_solicitud == 'si'" class="card">
+    <div class="card-body">
+        <form [formGroup]="form1">
+            <div class="col-12">
+                <app-select [options]="array_visitadores" formControlName="visitador" label="Visitador" [readonly]="false" target="nombre"></app-select>
+            </div>
+        </form>
+    </div>
+</div>
+<div *ngIf="mostrat_todo" class="botones d-flex justify-content-end">
+    <button class="btn btn-secondary">Regresar</button>
+    <button [disabled]="aprobacion.invalid" (click)="almacenar()" class="btn btn-primary ms-3">Guardar</button>
+</div>

@@ -1,0 +1,96 @@
+<div class="container">
+    <app-form-title title="Trámites y Servicios " subtitle="Creación de fomulario" description="Permite a la creación de un formulario para radicación de trámites y servicios."></app-form-title>
+    <div class="row mt-3">
+        <div class="col-4">
+            <label for="">Nombre del campo</label>
+            <input [(ngModel)]="nombre_campo" type="text" class="form-control form-control-sm">
+        </div>
+        <div class="col-8">
+            <label for="">Descripción del campo</label>
+            <input [(ngModel)]="descripcion_campo" type="text" class="form-control form-control-sm">
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col-4">
+            <label for="">Tamaño del campo</label>
+            <select [(ngModel)]="size_campo" class="form-select form-select-sm">
+                <option value="null">seleccione una opción</option>
+                <option value="col-12">grande</option>
+                <option value="col-6">mediano</option>
+                <option value="col-3">pequeño</option>
+            </select>
+        </div>
+        <div class="col-4">
+            <label for="">Tipo de campo</label>
+            <select [(ngModel)]="tipo_campo" class="form-select form-select-sm">
+                <option value="null">seleccione una opción</option>
+                <option value="number">Numerico</option>
+                <option value="text">Texto</option>
+                <option value="file">Archivo</option>
+            </select>
+        </div>
+        <div class="col-4">
+            <label for="">Obligatoriedad</label>
+            <select [(ngModel)]="obligatoriedad" class="form-select form-select-sm">
+                <option value="null">seleccione una opción</option>
+                <option value="required">Requerido</option>
+                <option value="no-required">No Requerido</option>
+            </select>
+        </div>
+        <div class="contenido d-flex justify-content-end mt-4">
+            <button [disabled]="array_campos.length>11" (click)="agregarCampo()" class="btn btn-secondary">Agregar campos</button>
+        </div>
+    </div>
+    <div class="row mt-5" *ngIf="array_campos.length > 0">
+        <app-form-title title="Formulario " subtitle="Previsualización"></app-form-title>
+        <div class="row">
+            <div *ngFor="let item of array_campos; let i = index" class="{{item.size_campo}}">
+                <div [ngSwitch]="item.tipo_campo">
+                    <div class="col" *ngSwitchCase="'number'">
+                        <label (click)="editar(i)" class="puntero">{{item.nombre_campo}}</label>
+                        <button *ngIf="editable && i != 0" class="btn" (click)="cambiarPosicion(i, 'subir')">
+                            <i class="bi bi-arrow-up-circle"></i>
+                        </button>
+                        <button *ngIf="editable && i != (array_campos.length-1)" class="btn" (click)="cambiarPosicion(i, 'bajar')">
+                            <i class="bi bi-arrow-down-circle text-tertiary"></i>
+                        </button>
+                        <button class="btn text-danger" *ngIf="editable" (click)="eliminar(i)">
+                            <i class="bi bi-x-circle"></i>
+                        </button>
+                        <input class="form-control form-control-sm" type="number" [placeholder]="item.descripcion_campo">
+                    </div>
+                    <div class="col" *ngSwitchCase="'text'">
+                        <label (click)="editar(i)" class="puntero">{{item.nombre_campo}}</label>
+                        <button *ngIf="editable && i != 0" class="btn" (click)="cambiarPosicion(i, 'subir')">
+                            <i class="bi bi-arrow-up-circle"></i>
+                        </button>
+                        <button *ngIf="editable && i != (array_campos.length-1)" class="btn" (click)="cambiarPosicion(i, 'bajar')">
+                            <i class="bi bi-arrow-down-circle text-tertiary"></i>
+                        </button>
+                        <button class="btn text-danger" *ngIf="editable" (click)="eliminar(i)">
+                            <i class="bi bi-x-circle"></i>
+                        </button>
+                        <input class="form-control form-control-sm" type="text" [placeholder]="item.descripcion_campo">
+                    </div>
+                    <div class="col" *ngSwitchCase="'file'">
+                        <label (click)="editar(i)" class="puntero">{{item.nombre_campo}}</label>
+                        <button *ngIf="editable && i != 0" class="btn" (click)="cambiarPosicion(i, 'subir')">
+                            <i class="bi bi-arrow-up-circle"></i>
+                        </button>
+                        <button *ngIf="editable && i != (array_campos.length-1)" class="btn" (click)="cambiarPosicion(i, 'bajar')">
+                            <i class="bi bi-arrow-down-circle text-tertiary"></i>
+                        </button>
+                        <button class="btn text-danger" *ngIf="editable" (click)="eliminar(i)">
+                            <i class="bi bi-x-circle"></i>
+                        </button>
+                        <input class="form-control form-control-sm" type="file">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex justify-content-end mt-4">
+            <button (click)="almacenar()" class="btn btn-primary">Guardar Formulario</button>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,38 @@
+<form [formGroup]="form">
+    <div class="row" *ngIf="esFuncionario">
+        <div class="col-12 col-md-5">
+            <app-select [options]="array_tipo_identificacion" formControlName="tipoIdentificacionId" label="Tipo de Identificación" [readonly]="esPersonaValida"></app-select>
+        </div>
+        <div class="col-12 col-md-5">
+            <app-input formControlName="identificacion" placeholder="Número de identificación" type="number" label="Identificación" [readonly]="esPersonaValida"></app-input>
+        </div>
+        <div class="col-12 col-md-2" *ngIf="!esPersonaValida">
+            <button class="btn btn-success btn-sm mt-4 col-12" (click)="obtener_persona()" [disabled]="form.get('identificacion').invalid || form.get('tipoIdentificacionId').invalid || esPersonaValida">Buscar</button>
+        </div>
+        <div class="col-12 col-md-2" *ngIf="esPersonaValida">
+            <button class="btn btn-success btn-sm mt-4 col-12" (click)="limpiar_persona()">Limpiar</button>
+        </div>
+    </div>
+    <div class="row" *ngIf="esPersonaValida && esFuncionario">
+        <div class="col-12 col-md-6">
+            <app-input formControlName="nombre" placeholder="Nombres" type="text" label="Nombres" [submitted]="submitted" [readonly]="esPersonaExistente"></app-input>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-input formControlName="apellido" placeholder="Apellidos" type="text" label="Apellidos" [submitted]="submitted" [readonly]="esPersonaExistente"></app-input>
+        </div>
+    </div>
+    <div class="row" *ngIf="esPersonaValida">
+        <div class="col-12 col-md-6">
+            <app-input [readonly]="soloLectura" formControlName="direccion" placeholder="Dirección de notificación" type="text" label="Dirección"></app-input>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-input [readonly]="soloLectura" formControlName="telefono" placeholder="Teléfono fijo" type="number" label="Teléfono"></app-input>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-input [readonly]="soloLectura" formControlName="celular" placeholder="Celular" type="number" label="Celular"></app-input>
+        </div>
+        <div *ngIf="almacenar_barrio && !existencia_persona" class="col-12 col-md-6">
+            <app-input-autocomplete-barrio formControlName="barrio"></app-input-autocomplete-barrio>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,130 @@
+<h2>Asignación de Estratificación</h2>
+<p>Solicitud de asignación de Estratificación</p>
+<div class="starter-template">
+    <form [formGroup]="form" (ngSubmit)="guardar()">
+        <div class="form-group">
+            <div class="row">
+                <h3>Información solicitante</h3>
+                <div class="col-md-6">
+                    <div>
+                        <label class="form-label" for="">Dirección de notificación:</label>
+                        <input class="form-control" type="text" formControlName="direccion" id="" placeholder="Dirección de notificación">
+                        <div class="validation-error" *ngIf="form.get('direccion').invalid && form.get('direccion').touched">
+                            {{ getErrorMessage("direccion") }}
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label" for="">Celular:</label>
+                        <input class="form-control" type="text" formControlName="telefonoMovil" id="" placeholder="Celular">
+                        <div class="validation-error" *ngIf="form.get('telefonoMovil').invalid && form.get('telefonoMovil').touched">
+                            {{ getErrorMessage("telefonoMovil") }}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <!-- Radio botton Urbano / Rural -->
+                    <div>
+                        <label class="form-label" for="">Teléfono fijo:</label>
+                        <input class="form-control" type="text" formControlName="telefonoFijo" id="" placeholder="Teléfono - opcional">
+                        <div class="validation-error" *ngIf="form.get('telefonoFijo').invalid && form.get('telefonoFijo').touched">
+                            {{ getErrorMessage("telefonoFijo") }}
+                        </div>
+                    </div>
+                </div>
+                <!-- Información predio -->
+                <div class="row">
+                    <h3>Información predio</h3>
+                    <div class="col-12 col-md-6">
+                        <app-input-autocomplete-npn2 formControlName="numeroPredial" (focusout)="validarNomenclatura()"></app-input-autocomplete-npn2>
+                    </div>
+                    <div class="col-md-6">
+                        <div>
+                            <label class="form-label" for="">Dirección predio:</label>
+                            <input class="form-control" type="text" formControlName="direccionPredio" id="" placeholder="Dirección predio" readonly>
+                            <div class="validation-error" *ngIf="form.get('direccionPredio').invalid && form.get('direccionPredio').touched">
+                                {{ getErrorMessage("direccionPredio") }}
+                            </div>
+                            <div class="validation-warning" *ngIf="direccionEncontrada">
+                                <a class="text-secondary" (click)="nomenclaturaNoEncontrada()">Si esta no es la dirección de clic aquí</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <app-input-autocomplete-barrio formControlName="barrioId"></app-input-autocomplete-barrio>
+                    </div>
+                </div>
+                <!-- End información predio -->
+                <!-- Cargar documentos -->
+                <div class="row mb-3">
+                    <h3>Documentos Anexos</h3>
+                    <!-- CC  -->
+                    <div class="col-md-4">
+                        <label class="form-label" for="">Fotocopia de la cédula del propietario:</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input class="form-control" type="file" formControlName="file_cc" name="file_cc" title="fotocopia_cc" (change)="onFileSelected($event)">
+                    </div>
+                    <div class="validation-error" *ngIf="form.get('file_cc').invalid && form.get('file_cc').touched">
+                        {{ getErrorMessage("file_cc") }}
+                    </div>
+                    <!-- End CC -->
+                    <div>&nbsp;</div>
+                    <!-- Poder o tradición vigente -->
+                    <div class="col-md-4 form-group">
+                        <label class="form-label">Poder o tradición vigente (Para no propietarios):</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input class="form-control" type="file" title="poder" (change)="onFileSelected($event)">
+                    </div>
+                    <!-- End Poder o tradición vigente -->
+                    <div>&nbsp;</div>
+                    <!-- Licencia de contrucción -->
+                    <div class="col-md-4">
+                        <label class="form-label" for="">Fotocopia Licencia de construcción:</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input class="form-control" type="file" formControlName="file_licencia" name="file_licencia" title="licencia_construccion" (change)="onFileSelected($event)">
+                    </div>
+                    <div class="validation-error" *ngIf="form.get('file_licencia').invalid && form.get('file_licencia').touched">
+                        {{ getErrorMessage("file_licencia") }}
+                    </div>
+                    <!-- End Licencia de contrucción -->
+                    <div>&nbsp;</div>
+                    <!-- Impuesto predial -->
+                    <div class="col-md-4">
+                        <label class="form-label" for="">Fotocopia Impuesto predial:</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input class="form-control" type="file" formControlName="file_impuesto" name="file_licencia" title="impuesto_predial" (change)="onFileSelected($event)">
+                    </div>
+                    <div class="validation-error" *ngIf="form.get('file_impuesto').invalid && form.get('file_impuesto').touched">
+                        {{ getErrorMessage("file_impuesto") }}
+                    </div>
+                    <!-- End Impuesto predial -->
+                    <div>&nbsp;</div>
+                    <!-- Certificado nomenclatura -->
+                    <div class="col-md-4">
+                        <label class="form-label" for="">Certificado nomenclatura:</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input class="form-control" type="file" formControlName="file_nomenclatura" name="file_licencia" title="certificado_nomenclatura" (change)="onFileSelected($event)">
+                    </div>
+                    <div class="validation-error" *ngIf="form.get('file_nomenclatura').invalid && form.get('file_nomenclatura').touched">
+                        {{ getErrorMessage("file_nomenclatura") }}
+                    </div>
+                    <!-- End Certificado nomenclatura -->
+                </div>
+                <!---->
+            </div>
+            <div class="row">
+                <div class="col-md-8"></div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn green_botton">Guardar</button>
+                </div>
+                <div class="col-md-2">
+                    <button type="" class="btn orange_botton">Regresar</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

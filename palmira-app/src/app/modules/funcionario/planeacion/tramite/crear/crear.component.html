@@ -1,0 +1,91 @@
+<div class="container">
+    <app-form-title title="Trámites y Servicios" subtitle="Creación de trámites y servicios" description="Permite a la creación de trámites y servicios para su publicación en el portal de la Alcaldía."></app-form-title>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+        <div class="row">
+            <div class="col-6">
+                <app-select formControlName="tipoProceso" [options]="arrayTipo" label="Tipo Proceso" output="object" target="descripcion" readonly="false"></app-select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <app-select formControlName="modoGestion" [options]="arrayTipoGestion" label="Modo de Gestión" output="object" target="descripcion" [readonly]="false"></app-select>
+            </div>
+            <div class="col-6">
+                <app-input formControlName="rutaAlTramite" label="Ruta al trámite" *ngIf="form.controls.modoGestion.value!==null && (form.controls.modoGestion.value.codigo=='parcial-linea' || form.controls.modoGestion.value.codigo=='en-linea')"></app-input>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <app-select formControlName="dependencia" [options]="arrayDependencias" target="nombre" label="Dependencia" output="object" target="descripcion" [readonly]="false"></app-select>
+            </div>
+            <div class="col-6">
+                <app-input formControlName="nombre" label="Nombre"></app-input>
+            </div>
+        </div>
+        <div class="col-12">
+            <app-input formControlName="otrosNombres" label="Otros nombres del trámite"></app-input>
+        </div>
+        <div class="col-12">
+            <app-text-area formControlName="descripcionCorta" label="Descripción Corta" placeholder="Descripción Corta maximo 150 caracteres"></app-text-area>
+        </div>
+        <div class="col-12">
+            <app-input-rich formControlName="descripcion" label="Descripción"></app-input-rich>
+        </div>
+        <div class="col-12">
+            <app-input-rich formControlName="procedimiento" label="Procedimiento"></app-input-rich>
+        </div>
+        <div class="col-12">
+            <app-input-rich formControlName="requisitos" label="Requisitos"></app-input-rich>
+        </div>
+        <div class="col-12">
+            <app-input-rich formControlName="dirigidoA" label="Dirigido a" placeholder="Quién es el públio del trámite."></app-input-rich>
+        </div>
+        <div class="col-12">
+            <app-input formControlName="cargoResponsable" label="Responsable de la gestión" placeholder="Cargo del responsable de la gestión."></app-input>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <app-select formControlName="unidadTiempoRespuesta" [options]="arrayUnidadTiempo" label="Unidad Tiempo de Respuesta" target="descripcion" output="object" [readonly]="false"></app-select>
+            </div>
+            <div class="col-6">
+                <app-input formControlName="tiempoRespuesta" type="number" label="Tiempo de respuesta" placeholder="Cantidad en unidad de medida" *ngIf="form.controls.unidadTiempoRespuesta.value!==null && form.controls.unidadTiempoRespuesta.value.codigo!=='inmediato'"></app-input>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <app-select formControlName="tieneCosto" [options]="arrayTieneCosto" label="¿Tiene Costo?" target="descripcion" output="object" [readonly]="false"></app-select>
+            </div>
+        </div>
+        <div class="col-12">
+            <app-input-rich formControlName="costoDelProceso" label="Costo del trámite" *ngIf="form.controls.tieneCosto.value!==null && form.controls.tieneCosto.value.codigo=='si'"></app-input-rich>
+        </div>
+        <div class="col-12">
+            <app-input-rich formControlName="puntoDeAtencion" label="Punto de atención"></app-input-rich>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <app-input-file formControlName="archivoFormulario" type="file" label="Formulario"></app-input-file>
+            </div>
+            <div class="col-6">
+                <app-input-file formControlName="archivoProcedimiento" type="file" label="Proceso"></app-input-file>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <app-input formControlName="urlTutorial" type="text" label="Url tutorial" placeholder="www.linkturial.com/xx.pdf"></app-input>
+            </div>
+            <div class="col-6">
+                <app-input formControlName="urlVideoTutorial" type="text" label="Url videotutorial" placeholder="www.youtube.com/123"></app-input>
+            </div>
+        </div>
+        <div class="row justify-content-end mt-5">
+            <button type="button" class="btn btn-secondary col-2 me-3">Cancelar</button>
+            <button *ngIf="!id" type="submit" [disabled]="form.invalid" class="btn btn-primary  col-2">Guardar</button>
+            <button *ngIf="id" type="button" (click)="update()" [disabled]="form.invalid" class="btn btn-primary  col-2">Actualizar</button>
+        </div>
+        <!-- <pre>
+            {{form.value | json}}
+        </pre> -->
+    </form>
+</div>

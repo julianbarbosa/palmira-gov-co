@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="147.75" height="147.74" viewBox="0 0 147.75 147.74">
+  <defs>
+    <filter id="Trazado_5206" x="0" y="0" width="147.75" height="147.74" filterUnits="userSpaceOnUse">
+      <feOffset dx="4" dy="4" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="VIVIENDA" transform="translate(8 8)">
+    <g id="Grupo_3593" data-name="Grupo 3593" transform="translate(-2551.68 528.52)">
+      <g id="Grupo_2729" data-name="Grupo 2729" transform="translate(2494.53 -583.51)">
+        <g transform="matrix(1, 0, 0, 1, 49.15, 46.99)" filter="url(#Trazado_5206)">
+          <path id="Trazado_5206-2" data-name="Trazado 5206" d="M159.91,178.73H78.13a20.976,20.976,0,0,1-20.98-20.98V75.97A20.976,20.976,0,0,1,78.13,54.99h81.79A20.976,20.976,0,0,1,180.9,75.97v81.79A20.982,20.982,0,0,1,159.91,178.73Z" transform="translate(-49.15 -46.99)" fill="#f6a337"/>
+        </g>
+      </g>
+      <path id="Exclusión_5" data-name="Exclusión 5" d="M59.907,62.209H39.929V45.018H29.242V62.209H9.728v-29.5L35.515,12.03,59.907,32.705v29.5ZM3.321,33.221a1.693,1.693,0,0,1-.254-.018A6.538,6.538,0,0,1,0,31.3L35.952,0,70,31.3l0,0a5.775,5.775,0,0,1-.969.948,4.211,4.211,0,0,1-2.518.952,5.507,5.507,0,0,1-2.941-1.2,11.223,11.223,0,0,1-1.394-1.2L35.952,7.4,7.19,31.3C7.167,31.318,4.871,33.221,3.321,33.221ZM61.964,21.359h0l-6.872-5.6V7.085h6.873V21.358Z" transform="translate(2577.68 -497.52)" fill="#fff"/>
+    </g>
+  </g>
+</svg>
